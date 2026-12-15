@@ -1,0 +1,17 @@
+{
+  "primary": "ENS_superlearner",
+  "top3": ["PAR_loglogistic_spline_S7", "PAR_loglogistic_S7", "PAR_lognormal_spline_S7"],
+  "superlearner_weights": {
+    "PAR_loglogistic_spline_S7": 0.54,
+    "PAR_loglogistic_S7": 0,
+    "PAR_lognormal_spline_S7": 0,
+    "BAYES_lognormal_SALL_horseshoe": 0,
+    "SEMI_buckleyjames_S7": 0,
+    "PAR_gengamma_S7": 0,
+    "PAR_loglogistic_SC": 0.101,
+    "SEMI_gehan_S7": 0,
+    "PAR_gengamma_SC": 0.188,
+    "PAR_lognormal_SC": 0.172
+  },
+  "n_models": 62
+}

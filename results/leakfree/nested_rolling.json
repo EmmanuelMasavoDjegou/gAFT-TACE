@@ -1,0 +1,78 @@
+{
+  "nested_cv": [
+    [170.08320654, 9752.6311697, 0.65138535],
+    [168.88495002, 9753.82942621, 0.6531491],
+    [144.97247408, 9777.74190215, 0.64048738]
+  ],
+  "nested_cv_choices": [
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "hgb", "varices", "smoking", "ascites", "childB", "inr"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "hgb", "smoking", "ascites", "childB", "inr"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "hgb", "ascites", "childB", "smoking", "dm", "inr"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "ascites", "smoking", "hgb", "inr", "dm"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "hgb", "ascites", "smoking", "inr", "childB"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "ascites", "childB", "smoking", "inr", "dm", "hgb"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "ascites", "hgb", "smoking", "htn", "inr"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "hgb", "smoking", "ascites", "inr", "childB", "dm"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "hgb", "smoking", "ascites", "childB", "dm", "inr"]
+    },
+    {
+      "family": "gengamma",
+      "vars": ["lafp", "alb", "lbili", "size", "multi", "varices", "hgb", "smoking", "ascites", "inr"]
+    }
+  ],
+  "nested_cv_selection_frequency": {
+    "ascites": 10,
+    "childB": 7,
+    "dm": 5,
+    "hgb": 10,
+    "htn": 1,
+    "inr": 10,
+    "smoking": 10,
+    "varices": 10
+  },
+  "nested_cv_family_frequency": {
+    "gengamma": 10
+  },
+  "rolling_sel_local": [-0.00465777, -0.00762704, -0.0016885, 0.00210805, 0, 0],
+  "rolling_sel_recal": [-0.00137878, -0.00421381, 0.00145624, 0.3404771, 0, 0],
+  "rolling_fixed7_local": [-0.00698965, -0.01014658, -0.00383273, 0.00001428, 0, 0],
+  "rolling_sel_pub12": [0.00132883, -0.00342924, 0.00608691, 0.58411212, 0, 0],
+  "rolling_sel_pub36": [0.00880048, -0.005951, 0.02355196, 0.24228164, 0.00015207, 0.68711189],
+  "rolling_rel_sel": -3.20175533,
+  "rolling_dependence_bootstrap": {
+    "B": 200,
+    "point": {
+      "sel": -0.00429883,
+      "fixed": -0.00687038
+    },
+    "sel": [-0.00693143, 0.00259592, 0.00253654],
+    "fixed": [-0.01027576, -0.00126051, 0.00228819]
+  },
+  "rolling_dl_se": [0.00151493, 0.00161068]
+}

@@ -1,0 +1,52 @@
+{
+ "coef_max_abs_diff_vs_R": null,
+ "chart_cells_identical_to_R": true,
+ "chart": {
+  "afp": [
+   0,
+   2,
+   4,
+   5
+  ],
+  "alb": [
+   2,
+   2,
+   1,
+   0
+  ],
+  "bili": [
+   0,
+   1,
+   2
+  ],
+  "size": [
+   0,
+   1,
+   2,
+   4,
+   6
+  ],
+  "multi": [
+   0,
+   1
+  ],
+  "varices": [
+   0,
+   0
+  ],
+  "ascites": [
+   0,
+   2
+  ]
+ },
+ "max_points": 18,
+ "time_ratio_per_point": 0.8825525791704373,
+ "max_abs_diff_median_months": 0.00010859646712901849,
+ "max_abs_diff_survival": 1.1937563451636102e-06,
+ "monotone_decreasing_median": true,
+ "dev_cutoffs_from_median_rule": [
+  6,
+  11
+ ],
+ "spearman_points_vs_predicted_log_time": -0.8629837310491615
+}

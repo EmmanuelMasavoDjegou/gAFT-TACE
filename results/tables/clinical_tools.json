@@ -1,0 +1,45 @@
+{
+  "time_ratio_per_point": 0.882553,
+  "max_points": 18,
+  "cuts": [6, 11],
+  "groups": [
+    {
+      "group": "Low",
+      "points": "0--5",
+      "n": 205,
+      "deaths": 117,
+      "pred24": 0.720135,
+      "obs24": 0.690691,
+      "lo24": 0.628911,
+      "hi24": 0.75854,
+      "median": 34.661191
+    },
+    {
+      "group": "Intermediate",
+      "points": "6--10",
+      "n": 161,
+      "deaths": 131,
+      "pred24": 0.468565,
+      "obs24": 0.419774,
+      "lo24": 0.348623,
+      "hi24": 0.505446,
+      "median": 20.829569
+    },
+    {
+      "group": "High",
+      "points": "$\\geq$11",
+      "n": 19,
+      "deaths": 18,
+      "pred24": 0.237967,
+      "obs24": 0.105263,
+      "lo24": 0.028376,
+      "hi24": 0.390488,
+      "median": 15.441478
+    }
+  ],
+  "logrank_p": 6.661338e-15,
+  "nomogram": {
+    "points_unit_log_time": 0.011405,
+    "max_total": 300.653196
+  }
+}

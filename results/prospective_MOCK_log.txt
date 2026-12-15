@@ -1,0 +1,25 @@
+null device 
+          1 
+AFT-TACE prospective validation  |  frozen model version 1.0 frozen on 2026-12-14 
+Input: prospective/MOCK_prospective_cohort.csv  patients: 100  deaths: 30  median follow-up (reverse KM): 17.5 months
+*** MOCK DATA: synthetic patients for testing the pipeline only. These numbers are not results. ***
+
+PRIMARY (12 months): O/E = 0.91 (0.49-1.39) ; calibration slope = 0.41 (-0.26-1.07) 
+
+ months at_risk deaths_by_t OE_aft OE_lo OE_hi OE_mhap3 slope_aft slope_lo
+      6      95           5  1.364 0.299  2.71    1.133     0.287   -0.532
+     12      86          14  0.912 0.492  1.39    0.874     0.409   -0.255
+ slope_hi Brier_aft Brier_mhap3   dBrier dBrier_lo dBrier_hi p_dBrier C_aft
+     1.11    0.0489      0.0482 0.000705  -0.00083   0.00234    0.374 0.618
+     1.07    0.1253      0.1228 0.002503  -0.00561   0.01066    0.561 0.618
+ C_mhap3     dC   dC_lo  dC_hi
+    0.58 0.0379 -0.0176 0.0896
+    0.58 0.0379 -0.0176 0.0896
+
+Pooled 12-month Brier difference (AFT-TACE minus mHAP-III):
+              source dBrier12       lo       hi
+ temporal validation -0.00563 -0.01224 0.000773
+         prospective  0.00250 -0.00561 0.010658
+              pooled -0.00245 -0.00753 0.002627
+
+Patients outside development ranges: 6 
