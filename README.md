@@ -151,6 +151,6 @@ Tested with R 4.3.3.
 ## Authors
 
 Emmanuel Djegou, Ph.D., Department of Mathematics & Statistics, Missouri S&T (emdwmt@mst.edu)
-Ahmed Shiha (Ahmedgshiha@gmail.com)
+Ahmed Shiha, Ph.D., California State University, Northridge (Ahmedgshiha@gmail.com)
 
 License: MIT · Cite: `CITATION.cff`
