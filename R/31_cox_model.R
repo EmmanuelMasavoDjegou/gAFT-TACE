@@ -1,5 +1,5 @@
 # 31_cox_model.R : Cox modelling on the development cohort only.
-# Cox model (Breslow ties; Efron as a check), four-step selection at the 15% level,
+# Cox model (Breslow ties, default; Efron as a check), four-step selection at the 15% level,
 # lasso cross-check, fractional polynomials and grouping tests, explained variation,
 # and Cox model checking: residuals, functional form, influence, proportional hazards.
 suppressMessages({library(jsonlite); library(glmnet)}); source("R/utils_models.R"); set.seed(2024)

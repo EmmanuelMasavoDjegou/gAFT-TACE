@@ -20,7 +20,7 @@ H0m <- sapply(G, function(t) sum(dH[et <= t])); S$mhap <- exp(-outer(exp(val$mha
 Spub <- matrix(NA, nrow(val), 48); Spub[, 12] <- val$m3_1y; Spub[, 36] <- val$m3_3y
 # sensitivity: gamma AFT with the size x multiple-tumor interaction flagged by the interaction screen in script 31
 DDi <- DD; DDi$size_multi <- DD$size * DD$multi; DVi <- DV; DVi$size_multi <- DV$size * DV$multi
-gi <- fit_gg(DDi, c(TERMS, "size_multi"), "gamma"); S$gamma_int <- gi$S(DVi, G)
+gi <- fit_gg(DDi, c(TERMS, "size_multi"), "gamma", start = c(M$gamma$par[1:(length(TERMS) + 1)], size_multi = 0, M$gamma$par[length(TERMS) + 2])); S$gamma_int <- gi$S(DVi, G)
 V$interaction_dev <- list(coef = unname(gi$par["size_multi"]), se = unname(gi$se["size_multi"]), dAIC = gi$AIC - M$gamma$AIC)
 NM <- c(gamma = "Gamma AFT (gAFT-TACE)", cox = "Cox (same predictors)", weibull = "Weibull PH", rp_odds = "Royston-Parmar PO", gengamma = "Generalized gamma AFT",
   six = "Six-predictor Cox", mhap = "mHAP-III (development baseline)", gamma_int = "Gamma AFT + size x multiple")
@@ -45,6 +45,16 @@ SCp <- Score(list(mhap_pub12 = 1 - Spub[, 12]), formula = Surv(time, status) ~ 1
 SCp36 <- Score(list(mhap_pub36 = 1 - Spub[, 36]), formula = Surv(time, status) ~ 1, data = val, times = 36, metrics = c("auc", "brier"), cens.model = "km", null.model = FALSE)
 V$mhap_pub_score <- list(auc12 = SCp$AUC$score$AUC, brier12 = SCp$Brier$score$Brier, auc36 = SCp36$AUC$score$AUC, brier36 = SCp36$Brier$score$Brier)
 
+# ---- primary comparator: published mHAP-III predictions, at the horizons where they exist (12 and 36 months) ----
+pubc <- lapply(c(12, 36), function(t) { rk <- list(mhap_pub = 1 - Spub[, t], gamma = 1 - S$gamma[, t], mhap_dev = 1 - S$mhap[, t])
+  sc <- Score(rk, formula = Surv(time, status) ~ 1, data = val, times = t, metrics = c("auc", "brier"), null.model = FALSE, conf.int = TRUE, contrasts = TRUE, cens.model = "km")
+  list(auc = as.data.frame(sc$AUC$score), auc_contrasts = as.data.frame(sc$AUC$contrasts), brier = as.data.frame(sc$Brier$score), brier_contrasts = as.data.frame(sc$Brier$contrasts)) })
+names(pubc) <- c("t12", "t36"); V$published <- pubc
+# calibration-in-the-large (observed Kaplan-Meier risk minus mean predicted risk, and O/E) versus calibration slope
+citl <- function(Sm, t) { o <- km_risk(val, t); e <- mean(1 - Sm[, t]); c(observed = o, expected = e, difference = o - e, OE = o / e) }
+V$citl <- list(gamma = lapply(c(t12 = 12, t24 = 24, t36 = 36), function(t) citl(S$gamma, t)), mhap_dev = lapply(c(t12 = 12, t24 = 24, t36 = 36), function(t) citl(S$mhap, t)),
+               mhap_pub = lapply(c(t12 = 12, t36 = 36), function(t) citl(Spub, t)))
+
 # ---- paired bootstrap of differences (gamma minus comparator), 2000 resamples of validation patients ----
 B <- 2000; idx <- replicate(B, sample.int(nrow(val), replace = TRUE))
 ibs_i <- lapply(S, function(Sm) ibs_contrib(Sm, val))
@@ -53,6 +63,9 @@ V$ibs_diff <- lapply(c(mhap = "mhap", cox = "cox", weibull = "weibull", rp_odds 
 cdiff <- function(a, b, t) { e <- sapply(1:B, function(k) { i <- idx[, k]; cindex(S[[a]][i, ], val[i, ], t) - cindex(S[[b]][i, ], val[i, ], t) })
   est <- cindex(S[[a]], val, t) - cindex(S[[b]], val, t); c(est = est, lo = unname(quantile(e, .025)), hi = unname(quantile(e, .975)), p = max(2 * min(mean(e >= 0), mean(e <= 0)), 1 / B)) }
 V$c_diff <- lapply(c(mhap = "mhap", cox = "cox", six = "six"), function(b) sapply(TT, function(t) cdiff("gamma", b, t)))
+S$mhap_pub <- Spub
+V$c_diff_pub <- lapply(c(t12 = 12, t36 = 36), function(t) cdiff("gamma", "mhap_pub", t))
+V$c_pub_vs_gamma <- list(C_gamma = cindex(S$gamma, val, 12), C_pub12 = cindex(Spub, val, 12), C_pub36 = cindex(Spub, val, 36))
 # added information beyond mHAP-III (likelihood-ratio test in validation, Cox on the two linear predictors)
 lpg <- -M$gamma$lp(DV); g0 <- coxph(yv ~ val$mhap3); g1 <- coxph(yv ~ lpg); g2 <- coxph(yv ~ val$mhap3 + lpg)
 V$added_info <- list(gamma_given_mhap = c(stat = 2 * (g2$loglik[2] - g0$loglik[2]), p = 1 - pchisq(2 * (g2$loglik[2] - g0$loglik[2]), 1)),
@@ -94,3 +107,4 @@ legend("topright", c("Gamma AFT", "mHAP-III", "Treat all", "Treat none"), col = 
 title("(c) Decision curve, 24 months", adj = 0, cex.main = 1); dev.off()
 print(do.call(rbind, lapply(V$metrics, function(m) round(unlist(m), 3)))); print(V$auc[, 1:6]); print(V$auc_contrasts[, 1:7]); print(V$brier[, 1:6]); print(V$brier_contrasts[, 1:7])
 str(V[c("ibs_diff", "c_diff", "added_info", "nri24", "nri24_ci", "metrics_mhap_published", "mhap_pub_score", "interaction_dev")])
+writeLines(capture.output(sessionInfo()), "results/main/session_info.txt")

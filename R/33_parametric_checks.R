@@ -7,9 +7,10 @@ make_X <- CX$make_X; environment(make_X) <- globalenv(); TERMS <- CX$TERMS; DD <
 PF <- readRDS("results/main/param_fits.rds"); M <- PF$M; K <- list()
 ga <- M$gamma; gg <- M$gengamma
 # precise covariance for the generalized gamma (numerical Hessian of the full log-likelihood)
-Hgg <- numDeriv::hessian(function(p) -sum(gg$ll_i(p)), gg$par); Vgg <- solve(Hgg); K$gg_Q <- c(Q = unname(gg$Q), se = sqrt(Vgg[length(gg$par), length(gg$par)]))
-K$gg_Q_ci <- K$gg_Q[1] + c(-1.96, 1.96) * K$gg_Q[2]
-Hga <- numDeriv::hessian(function(p) -sum(ga$ll_i(p)), ga$par); ga$V <- solve(Hga); ga$se <- sqrt(diag(ga$V))
+# covariances come from fit_ml (numerical Hessian, checked for positive definiteness and conditioning)
+stopifnot(isTRUE(gg$diag$hess_ok), isTRUE(ga$diag$hess_ok))
+K$gg_Q <- c(Q = unname(gg$Q), se = unname(gg$se[length(gg$se)])); K$gg_Q_ci <- K$gg_Q[1] + c(-1.96, 1.96) * K$gg_Q[2]
+K$fit_diag <- list(gamma = ga$diag, gengamma = gg$diag)
 K$gamma_coef <- data.frame(term = names(ga$par), est = ga$par, se = ga$se, TR = exp(ga$par), lo = exp(ga$par - 1.96 * ga$se), hi = exp(ga$par + 1.96 * ga$se), row.names = NULL)
 K$gamma_sigma <- c(sigma = unname(ga$sigma), Q = unname(ga$Q))
 
@@ -31,7 +32,7 @@ K$deviance_vs_covariate <- sapply(names(BASEFORM), function(v) cor(R_ga$rD_aft, 
 # ---- influence for the gamma AFT model ----
 inf <- influence_ml(ga); sdb <- sweep(inf$dbeta, 2, ga$se, "/"); colnames(sdb) <- names(ga$par)
 top <- unique(c(order(-inf$LD)[1:5], order(-inf$C)[1:3], order(-inf$F)[1:3]))
-refit <- function(drop) { f <- fit_gg(DD[-drop, ], TERMS, "gamma"); f$par }
+refit <- function(drop) { f <- fit_gg(DD[-drop, ], TERMS, "gamma", start = ga$par, nstart = 2, hess = FALSE); f$par }
 base_tr <- exp(ga$par[TERMS])
 K$influence <- list(max_abs_std_dbeta = apply(abs(sdb), 2, max), top_LD = data.frame(id = dev$id[order(-inf$LD)[1:5]], LD = sort(inf$LD, decreasing = TRUE)[1:5]),
   top_F = dev$id[order(-inf$F)[1:3]], top_C = dev$id[order(-inf$C)[1:3]], flagged = dev$id[top],

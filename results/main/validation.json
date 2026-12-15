@@ -2,47 +2,47 @@
  "n": 385,
  "events": 266,
  "interaction_dev": {
-  "coef": -0.069914,
+  "coef": -0.069443,
   "se": "NA",
-  "dAIC": -3.173322
+  "dAIC": -3.195128
  },
  "metrics": {
   "gamma": {
    "C12": 0.663237,
-   "Uno12": 0.69978,
-   "OE12": 1.247348,
-   "slope12": 0.955872,
+   "Uno12": 0.699455,
+   "OE12": 1.246976,
+   "slope12": 0.956431,
    "C24": 0.663237,
-   "Uno24": 0.681003,
-   "OE24": 1.222678,
-   "slope24": 1.047481,
+   "Uno24": 0.680836,
+   "OE24": 1.222336,
+   "slope24": 1.048269,
    "C36": 0.663237,
-   "Uno36": 0.659279,
-   "OE36": 1.159844,
-   "slope36": 0.984706,
-   "IBS": 0.164545,
+   "Uno36": 0.659201,
+   "OE36": 1.15954,
+   "slope36": 0.985932,
+   "IBS": 0.164524,
    "RS_D": [
-    0.979807,
-    0.186455
+    0.980474,
+    0.186662
    ]
   },
   "gengamma": {
-   "C12": 0.663861,
-   "Uno12": 0.700469,
-   "OE12": 1.24855,
-   "slope12": 0.955358,
-   "C24": 0.663861,
-   "Uno24": 0.681631,
-   "OE24": 1.219498,
-   "slope24": 1.052589,
-   "C36": 0.663861,
-   "Uno36": 0.659868,
-   "OE36": 1.157483,
-   "slope36": 0.992841,
-   "IBS": 0.164337,
+   "C12": 0.663434,
+   "Uno12": 0.699496,
+   "OE12": 1.245439,
+   "slope12": 0.949644,
+   "C24": 0.663434,
+   "Uno24": 0.681085,
+   "OE24": 1.218584,
+   "slope24": 1.047072,
+   "C36": 0.663434,
+   "Uno36": 0.65939,
+   "OE36": 1.157302,
+   "slope36": 0.988222,
+   "IBS": 0.164379,
    "RS_D": [
-    0.985713,
-    0.188285
+    0.982671,
+    0.187342
    ]
   },
   "weibull": {
@@ -60,27 +60,27 @@
    "slope36": 0.984023,
    "IBS": 0.166173,
    "RS_D": [
-    0.970819,
-    0.183675
+    0.970821,
+    0.183676
    ]
   },
   "rp_odds": {
-   "C12": 0.666866,
-   "Uno12": 0.704282,
-   "OE12": 1.238937,
-   "slope12": 0.821338,
-   "C24": 0.666866,
-   "Uno24": 0.684091,
-   "OE24": 1.208115,
-   "slope24": 0.971663,
-   "C36": 0.666866,
-   "Uno36": 0.662296,
-   "OE36": 1.155051,
-   "slope36": 1.002041,
-   "IBS": 0.163364,
+   "C12": 0.666883,
+   "Uno12": 0.704241,
+   "OE12": 1.238743,
+   "slope12": 0.82106,
+   "C24": 0.666883,
+   "Uno24": 0.684073,
+   "OE24": 1.20831,
+   "slope24": 0.971307,
+   "C36": 0.666883,
+   "Uno36": 0.662321,
+   "OE36": 1.15515,
+   "slope36": 1.001701,
+   "IBS": 0.163371,
    "RS_D": [
-    0.988459,
-    0.189137
+    0.98853,
+    0.189159
    ]
   },
   "cox": {
@@ -98,8 +98,8 @@
    "slope36": 0.999464,
    "IBS": 0.164984,
    "RS_D": [
-    0.96439,
-    0.181691
+    0.964391,
+    0.181692
    ]
   },
   "six": {
@@ -136,27 +136,27 @@
    "slope36": 1.212181,
    "IBS": 0.166668,
    "RS_D": [
-    0.939894,
-    0.174166
+    0.939319,
+    0.17399
    ]
   },
   "gamma_int": {
-   "C12": 0.66015,
-   "Uno12": 0.697175,
-   "OE12": 1.223104,
-   "slope12": 0.843514,
-   "C24": 0.66015,
-   "Uno24": 0.675689,
-   "OE24": 1.211787,
-   "slope24": 0.897101,
-   "C36": 0.66015,
-   "Uno36": 0.656278,
-   "OE36": 1.152331,
-   "slope36": 0.853524,
-   "IBS": 0.166451,
+   "C12": 0.659395,
+   "Uno12": 0.697053,
+   "OE12": 1.221176,
+   "slope12": 0.838238,
+   "C24": 0.659395,
+   "Uno24": 0.674922,
+   "OE24": 1.211414,
+   "slope24": 0.893045,
+   "C36": 0.659395,
+   "Uno36": 0.655496,
+   "OE36": 1.152476,
+   "slope36": 0.850563,
+   "IBS": 0.166536,
    "RS_D": [
-    0.932033,
-    0.171763
+    0.927858,
+    0.170489
    ]
   }
  },
@@ -196,26 +196,26 @@
   {
    "model": "gamma",
    "times": 12,
-   "AUC": 0.71689,
-   "se": 0.034658,
-   "lower": 0.648962,
-   "upper": 0.784818
+   "AUC": 0.716481,
+   "se": 0.034654,
+   "lower": 0.64856,
+   "upper": 0.784402
   },
   {
    "model": "gamma",
    "times": 24,
-   "AUC": 0.730179,
-   "se": 0.026687,
-   "lower": 0.677873,
-   "upper": 0.782486
+   "AUC": 0.730053,
+   "se": 0.026715,
+   "lower": 0.677693,
+   "upper": 0.782413
   },
   {
    "model": "gamma",
    "times": 36,
-   "AUC": 0.700452,
-   "se": 0.028831,
-   "lower": 0.643944,
-   "upper": 0.756959
+   "AUC": 0.700336,
+   "se": 0.028817,
+   "lower": 0.643855,
+   "upper": 0.756817
   },
   {
    "model": "cox",
@@ -268,50 +268,50 @@
   {
    "model": "rp_odds",
    "times": 12,
-   "AUC": 0.722068,
-   "se": 0.033834,
-   "lower": 0.655755,
-   "upper": 0.788381
+   "AUC": 0.722023,
+   "se": 0.033832,
+   "lower": 0.655712,
+   "upper": 0.788333
   },
   {
    "model": "rp_odds",
    "times": 24,
-   "AUC": 0.73279,
-   "se": 0.026477,
-   "lower": 0.680897,
-   "upper": 0.784683
+   "AUC": 0.732791,
+   "se": 0.026475,
+   "lower": 0.680901,
+   "upper": 0.784681
   },
   {
    "model": "rp_odds",
    "times": 36,
-   "AUC": 0.704739,
-   "se": 0.028847,
-   "lower": 0.648201,
-   "upper": 0.761278
+   "AUC": 0.704827,
+   "se": 0.028846,
+   "lower": 0.648289,
+   "upper": 0.761364
   },
   {
    "model": "gengamma",
    "times": 12,
-   "AUC": 0.717662,
-   "se": 0.034587,
-   "lower": 0.649873,
-   "upper": 0.78545
+   "AUC": 0.716617,
+   "se": 0.034635,
+   "lower": 0.648735,
+   "upper": 0.7845
   },
   {
    "model": "gengamma",
    "times": 24,
-   "AUC": 0.730867,
-   "se": 0.026663,
-   "lower": 0.678609,
-   "upper": 0.783125
+   "AUC": 0.73033,
+   "se": 0.026696,
+   "lower": 0.678006,
+   "upper": 0.782653
   },
   {
    "model": "gengamma",
    "times": 36,
-   "AUC": 0.700987,
-   "se": 0.028825,
-   "lower": 0.644491,
-   "upper": 0.757484
+   "AUC": 0.700433,
+   "se": 0.028835,
+   "lower": 0.643917,
+   "upper": 0.756949
   },
   {
    "model": "six",
@@ -343,11 +343,11 @@
    "times": 12,
    "model": "gamma",
    "reference": "mhap",
-   "delta.AUC": -0.00534,
-   "se": 0.020204,
-   "lower": -0.044939,
-   "upper": 0.03426,
-   "p": 0.791558
+   "delta.AUC": -0.005749,
+   "se": 0.02014,
+   "lower": -0.045222,
+   "upper": 0.033724,
+   "p": 0.7753
   },
   {
    "times": 12,
@@ -373,21 +373,21 @@
    "times": 12,
    "model": "rp_odds",
    "reference": "mhap",
-   "delta.AUC": -0.000162,
-   "se": 0.018718,
-   "lower": -0.036848,
-   "upper": 0.036525,
-   "p": 0.993102
+   "delta.AUC": -0.000207,
+   "se": 0.018716,
+   "lower": -0.036889,
+   "upper": 0.036475,
+   "p": 0.991168
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "mhap",
-   "delta.AUC": -0.004568,
-   "se": 0.020069,
-   "lower": -0.043901,
-   "upper": 0.034766,
-   "p": 0.819945
+   "delta.AUC": -0.005612,
+   "se": 0.02011,
+   "lower": -0.045028,
+   "upper": 0.033803,
+   "p": 0.780186
   },
   {
    "times": 12,
@@ -403,51 +403,51 @@
    "times": 12,
    "model": "cox",
    "reference": "gamma",
-   "delta.AUC": -0.004356,
-   "se": 0.001803,
-   "lower": -0.00789,
-   "upper": -0.000823,
-   "p": 0.01568
+   "delta.AUC": -0.003947,
+   "se": 0.001741,
+   "lower": -0.00736,
+   "upper": -0.000534,
+   "p": 0.0234
   },
   {
    "times": 12,
    "model": "weibull",
    "reference": "gamma",
-   "delta.AUC": -0.004223,
-   "se": 0.001887,
-   "lower": -0.007921,
-   "upper": -0.000525,
-   "p": 0.025196
+   "delta.AUC": -0.003814,
+   "se": 0.001812,
+   "lower": -0.007365,
+   "upper": -0.000264,
+   "p": 0.035246
   },
   {
    "times": 12,
    "model": "rp_odds",
    "reference": "gamma",
-   "delta.AUC": 0.005178,
-   "se": 0.003672,
-   "lower": -0.002019,
-   "upper": 0.012375,
-   "p": 0.158517
+   "delta.AUC": 0.005542,
+   "se": 0.003714,
+   "lower": -0.001738,
+   "upper": 0.012821,
+   "p": 0.135672
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "gamma",
-   "delta.AUC": 0.000772,
-   "se": 0.000479,
-   "lower": -0.000168,
-   "upper": 0.001711,
-   "p": 0.107315
+   "delta.AUC": 0.000137,
+   "se": 0.00034,
+   "lower": -0.000529,
+   "upper": 0.000802,
+   "p": 0.687697
   },
   {
    "times": 12,
    "model": "six",
    "reference": "gamma",
-   "delta.AUC": 0.002937,
-   "se": 0.018323,
-   "lower": -0.032976,
-   "upper": 0.03885,
-   "p": 0.872645
+   "delta.AUC": 0.003346,
+   "se": 0.018322,
+   "lower": -0.032564,
+   "upper": 0.039257,
+   "p": 0.855077
   },
   {
    "times": 12,
@@ -463,21 +463,21 @@
    "times": 12,
    "model": "rp_odds",
    "reference": "cox",
-   "delta.AUC": 0.009534,
-   "se": 0.004893,
-   "lower": -5.6e-05,
-   "upper": 0.019125,
-   "p": 0.051361
+   "delta.AUC": 0.009489,
+   "se": 0.00489,
+   "lower": -9.5e-05,
+   "upper": 0.019072,
+   "p": 0.052309
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "cox",
-   "delta.AUC": 0.005128,
-   "se": 0.001902,
-   "lower": 0.0014,
-   "upper": 0.008856,
-   "p": 0.00702
+   "delta.AUC": 0.004084,
+   "se": 0.001882,
+   "lower": 0.000395,
+   "upper": 0.007772,
+   "p": 0.030025
   },
   {
    "times": 12,
@@ -493,21 +493,21 @@
    "times": 12,
    "model": "rp_odds",
    "reference": "weibull",
-   "delta.AUC": 0.009401,
-   "se": 0.005019,
-   "lower": -0.000435,
-   "upper": 0.019238,
-   "p": 0.061031
+   "delta.AUC": 0.009356,
+   "se": 0.005014,
+   "lower": -0.000472,
+   "upper": 0.019184,
+   "p": 0.062065
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "weibull",
-   "delta.AUC": 0.004995,
+   "delta.AUC": 0.003951,
    "se": 0.001961,
-   "lower": 0.001152,
-   "upper": 0.008838,
-   "p": 0.010849
+   "lower": 0.000107,
+   "upper": 0.007795,
+   "p": 0.043956
   },
   {
    "times": 12,
@@ -523,41 +523,41 @@
    "times": 12,
    "model": "gengamma",
    "reference": "rp_odds",
-   "delta.AUC": -0.004406,
-   "se": 0.003525,
-   "lower": -0.011315,
-   "upper": 0.002502,
-   "p": 0.211289
+   "delta.AUC": -0.005405,
+   "se": 0.003597,
+   "lower": -0.012455,
+   "upper": 0.001645,
+   "p": 0.132932
   },
   {
    "times": 12,
    "model": "six",
    "reference": "rp_odds",
-   "delta.AUC": -0.002241,
-   "se": 0.016882,
-   "lower": -0.035328,
-   "upper": 0.030846,
-   "p": 0.894407
+   "delta.AUC": -0.002195,
+   "se": 0.016881,
+   "lower": -0.035282,
+   "upper": 0.030891,
+   "p": 0.89653
   },
   {
    "times": 12,
    "model": "six",
    "reference": "gengamma",
-   "delta.AUC": 0.002165,
-   "se": 0.018323,
-   "lower": -0.033747,
-   "upper": 0.038078,
-   "p": 0.905925
+   "delta.AUC": 0.00321,
+   "se": 0.01831,
+   "lower": -0.032677,
+   "upper": 0.039097,
+   "p": 0.86084
   },
   {
    "times": 24,
    "model": "gamma",
    "reference": "mhap",
-   "delta.AUC": -0.009489,
-   "se": 0.016223,
-   "lower": -0.041286,
-   "upper": 0.022307,
-   "p": 0.558598
+   "delta.AUC": -0.009616,
+   "se": 0.016221,
+   "lower": -0.041409,
+   "upper": 0.022178,
+   "p": 0.553333
   },
   {
    "times": 24,
@@ -583,21 +583,21 @@
    "times": 24,
    "model": "rp_odds",
    "reference": "mhap",
-   "delta.AUC": -0.006879,
+   "delta.AUC": -0.006878,
    "se": 0.015192,
    "lower": -0.036653,
-   "upper": 0.022896,
-   "p": 0.650703
+   "upper": 0.022898,
+   "p": 0.650742
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "mhap",
-   "delta.AUC": -0.008802,
-   "se": 0.01612,
-   "lower": -0.040395,
-   "upper": 0.022792,
-   "p": 0.585042
+   "delta.AUC": -0.009339,
+   "se": 0.016185,
+   "lower": -0.041062,
+   "upper": 0.022383,
+   "p": 0.56393
   },
   {
    "times": 24,
@@ -613,51 +613,51 @@
    "times": 24,
    "model": "cox",
    "reference": "gamma",
-   "delta.AUC": -0.004181,
-   "se": 0.001783,
-   "lower": -0.007676,
-   "upper": -0.000686,
-   "p": 0.019056
+   "delta.AUC": -0.004055,
+   "se": 0.001781,
+   "lower": -0.007546,
+   "upper": -0.000564,
+   "p": 0.022825
   },
   {
    "times": 24,
    "model": "weibull",
    "reference": "gamma",
-   "delta.AUC": -0.002484,
-   "se": 0.001888,
-   "lower": -0.006184,
-   "upper": 0.001215,
-   "p": 0.188124
+   "delta.AUC": -0.002358,
+   "se": 0.001872,
+   "lower": -0.006027,
+   "upper": 0.001311,
+   "p": 0.207819
   },
   {
    "times": 24,
    "model": "rp_odds",
    "reference": "gamma",
-   "delta.AUC": 0.002611,
-   "se": 0.003676,
-   "lower": -0.004594,
-   "upper": 0.009815,
-   "p": 0.477573
+   "delta.AUC": 0.002738,
+   "se": 0.003685,
+   "lower": -0.004484,
+   "upper": 0.00996,
+   "p": 0.45746
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "gamma",
-   "delta.AUC": 0.000687,
-   "se": 0.00047,
-   "lower": -0.000234,
-   "upper": 0.001609,
-   "p": 0.143736
+   "delta.AUC": 0.000276,
+   "se": 0.000326,
+   "lower": -0.000363,
+   "upper": 0.000916,
+   "p": 0.396793
   },
   {
    "times": 24,
    "model": "six",
    "reference": "gamma",
-   "delta.AUC": 0.003387,
-   "se": 0.016508,
-   "lower": -0.028969,
-   "upper": 0.035742,
-   "p": 0.837455
+   "delta.AUC": 0.003513,
+   "se": 0.016559,
+   "lower": -0.028943,
+   "upper": 0.035969,
+   "p": 0.831992
   },
   {
    "times": 24,
@@ -674,20 +674,20 @@
    "model": "rp_odds",
    "reference": "cox",
    "delta.AUC": 0.006792,
-   "se": 0.005024,
-   "lower": -0.003055,
-   "upper": 0.016638,
-   "p": 0.176419
+   "se": 0.005022,
+   "lower": -0.003051,
+   "upper": 0.016636,
+   "p": 0.176222
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "cox",
-   "delta.AUC": 0.004868,
-   "se": 0.001978,
-   "lower": 0.000992,
-   "upper": 0.008745,
-   "p": 0.013836
+   "delta.AUC": 0.004331,
+   "se": 0.001932,
+   "lower": 0.000543,
+   "upper": 0.008119,
+   "p": 0.025014
   },
   {
    "times": 24,
@@ -703,21 +703,21 @@
    "times": 24,
    "model": "rp_odds",
    "reference": "weibull",
-   "delta.AUC": 0.005095,
-   "se": 0.00519,
-   "lower": -0.005077,
-   "upper": 0.015267,
-   "p": 0.326219
+   "delta.AUC": 0.005096,
+   "se": 0.005188,
+   "lower": -0.005072,
+   "upper": 0.015264,
+   "p": 0.325975
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "weibull",
-   "delta.AUC": 0.003172,
-   "se": 0.002078,
-   "lower": -0.000902,
-   "upper": 0.007245,
-   "p": 0.127004
+   "delta.AUC": 0.002634,
+   "se": 0.00203,
+   "lower": -0.001345,
+   "upper": 0.006614,
+   "p": 0.194489
   },
   {
    "times": 24,
@@ -733,41 +733,41 @@
    "times": 24,
    "model": "gengamma",
    "reference": "rp_odds",
-   "delta.AUC": -0.001923,
-   "se": 0.003481,
-   "lower": -0.008746,
-   "upper": 0.0049,
-   "p": 0.580613
+   "delta.AUC": -0.002461,
+   "se": 0.003547,
+   "lower": -0.009414,
+   "upper": 0.004491,
+   "p": 0.487759
   },
   {
    "times": 24,
    "model": "six",
    "reference": "rp_odds",
-   "delta.AUC": 0.000776,
-   "se": 0.015374,
-   "lower": -0.029356,
-   "upper": 0.030908,
-   "p": 0.959745
+   "delta.AUC": 0.000775,
+   "se": 0.015375,
+   "lower": -0.029359,
+   "upper": 0.03091,
+   "p": 0.959788
   },
   {
    "times": 24,
    "model": "six",
    "reference": "gengamma",
-   "delta.AUC": 0.002699,
-   "se": 0.016486,
-   "lower": -0.029613,
-   "upper": 0.035011,
-   "p": 0.869944
+   "delta.AUC": 0.003237,
+   "se": 0.016516,
+   "lower": -0.029134,
+   "upper": 0.035607,
+   "p": 0.844637
   },
   {
    "times": 36,
    "model": "gamma",
    "reference": "mhap",
-   "delta.AUC": -0.011034,
-   "se": 0.018905,
-   "lower": -0.048086,
-   "upper": 0.026018,
-   "p": 0.559444
+   "delta.AUC": -0.01115,
+   "se": 0.018877,
+   "lower": -0.048148,
+   "upper": 0.025848,
+   "p": 0.554746
   },
   {
    "times": 36,
@@ -793,21 +793,21 @@
    "times": 36,
    "model": "rp_odds",
    "reference": "mhap",
-   "delta.AUC": -0.006747,
-   "se": 0.017671,
-   "lower": -0.041381,
-   "upper": 0.027888,
-   "p": 0.702621
+   "delta.AUC": -0.006659,
+   "se": 0.017674,
+   "lower": -0.041301,
+   "upper": 0.027982,
+   "p": 0.706344
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "mhap",
-   "delta.AUC": -0.010498,
-   "se": 0.018717,
-   "lower": -0.047182,
-   "upper": 0.026185,
-   "p": 0.574853
+   "delta.AUC": -0.011052,
+   "se": 0.018807,
+   "lower": -0.047913,
+   "upper": 0.025808,
+   "p": 0.556744
   },
   {
    "times": 36,
@@ -823,51 +823,51 @@
    "times": 36,
    "model": "cox",
    "reference": "gamma",
-   "delta.AUC": -0.003905,
-   "se": 0.002114,
-   "lower": -0.008049,
-   "upper": 0.000239,
-   "p": 0.064767
+   "delta.AUC": -0.003789,
+   "se": 0.002093,
+   "lower": -0.007892,
+   "upper": 0.000314,
+   "p": 0.070285
   },
   {
    "times": 36,
    "model": "weibull",
    "reference": "gamma",
-   "delta.AUC": -0.002604,
-   "se": 0.002265,
-   "lower": -0.007044,
-   "upper": 0.001836,
-   "p": 0.250289
+   "delta.AUC": -0.002488,
+   "se": 0.002233,
+   "lower": -0.006866,
+   "upper": 0.001889,
+   "p": 0.265205
   },
   {
    "times": 36,
    "model": "rp_odds",
    "reference": "gamma",
-   "delta.AUC": 0.004288,
-   "se": 0.004247,
-   "lower": -0.004036,
-   "upper": 0.012611,
-   "p": 0.31267
+   "delta.AUC": 0.004491,
+   "se": 0.004246,
+   "lower": -0.00383,
+   "upper": 0.012812,
+   "p": 0.290181
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "gamma",
-   "delta.AUC": 0.000536,
-   "se": 0.000631,
-   "lower": -0.0007,
-   "upper": 0.001771,
-   "p": 0.395662
+   "delta.AUC": 9.7e-05,
+   "se": 0.000409,
+   "lower": -0.000704,
+   "upper": 0.000899,
+   "p": 0.811601
   },
   {
    "times": 36,
    "model": "six",
    "reference": "gamma",
-   "delta.AUC": 0.002545,
-   "se": 0.019479,
-   "lower": -0.035633,
-   "upper": 0.040723,
-   "p": 0.896057
+   "delta.AUC": 0.002661,
+   "se": 0.01947,
+   "lower": -0.0355,
+   "upper": 0.040821,
+   "p": 0.891307
   },
   {
    "times": 36,
@@ -883,21 +883,21 @@
    "times": 36,
    "model": "rp_odds",
    "reference": "cox",
-   "delta.AUC": 0.008192,
-   "se": 0.005826,
-   "lower": -0.003227,
-   "upper": 0.019612,
-   "p": 0.159705
+   "delta.AUC": 0.00828,
+   "se": 0.005807,
+   "lower": -0.003101,
+   "upper": 0.01966,
+   "p": 0.153902
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "cox",
-   "delta.AUC": 0.00444,
-   "se": 0.002413,
-   "lower": -0.000288,
-   "upper": 0.009169,
-   "p": 0.065705
+   "delta.AUC": 0.003886,
+   "se": 0.002301,
+   "lower": -0.000623,
+   "upper": 0.008396,
+   "p": 0.091184
   },
   {
    "times": 36,
@@ -913,21 +913,21 @@
    "times": 36,
    "model": "rp_odds",
    "reference": "weibull",
-   "delta.AUC": 0.006892,
-   "se": 0.006038,
-   "lower": -0.004942,
-   "upper": 0.018726,
-   "p": 0.253695
+   "delta.AUC": 0.006979,
+   "se": 0.006019,
+   "lower": -0.004818,
+   "upper": 0.018776,
+   "p": 0.246236
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "weibull",
-   "delta.AUC": 0.00314,
-   "se": 0.002539,
-   "lower": -0.001836,
-   "upper": 0.008116,
-   "p": 0.216198
+   "delta.AUC": 0.002586,
+   "se": 0.002434,
+   "lower": -0.002185,
+   "upper": 0.007357,
+   "p": 0.288118
   },
   {
    "times": 36,
@@ -943,31 +943,31 @@
    "times": 36,
    "model": "gengamma",
    "reference": "rp_odds",
-   "delta.AUC": -0.003752,
-   "se": 0.003933,
-   "lower": -0.011461,
-   "upper": 0.003957,
-   "p": 0.340124
+   "delta.AUC": -0.004393,
+   "se": 0.004053,
+   "lower": -0.012338,
+   "upper": 0.003552,
+   "p": 0.278455
   },
   {
    "times": 36,
    "model": "six",
    "reference": "rp_odds",
-   "delta.AUC": -0.001743,
-   "se": 0.018317,
-   "lower": -0.037644,
-   "upper": 0.034158,
-   "p": 0.924204
+   "delta.AUC": -0.00183,
+   "se": 0.018326,
+   "lower": -0.037748,
+   "upper": 0.034088,
+   "p": 0.920456
   },
   {
    "times": 36,
    "model": "six",
    "reference": "gengamma",
-   "delta.AUC": 0.002009,
-   "se": 0.019325,
-   "lower": -0.035867,
-   "upper": 0.039885,
-   "p": 0.91719
+   "delta.AUC": 0.002563,
+   "se": 0.019416,
+   "lower": -0.035492,
+   "upper": 0.040618,
+   "p": 0.894973
   }
  ],
  "brier": [
@@ -1028,29 +1028,29 @@
   {
    "model": "gamma",
    "times": 12,
-   "Brier": 0.136846,
-   "se": 0.012919,
-   "lower": 0.111524,
-   "upper": 0.162167,
+   "Brier": 0.136827,
+   "se": 0.012918,
+   "lower": 0.111509,
+   "upper": 0.162146,
    "IBS": 0
   },
   {
    "model": "gamma",
    "times": 24,
-   "Brier": 0.213097,
-   "se": 0.010132,
-   "lower": 0.193238,
-   "upper": 0.232955,
-   "IBS": 0.068423
+   "Brier": 0.213054,
+   "se": 0.010131,
+   "lower": 0.193198,
+   "upper": 0.232909,
+   "IBS": 0.068414
   },
   {
    "model": "gamma",
    "times": 36,
-   "Brier": 0.21296,
-   "se": 0.008642,
-   "lower": 0.196021,
-   "upper": 0.229899,
-   "IBS": 0.116647
+   "Brier": 0.212956,
+   "se": 0.008635,
+   "lower": 0.196032,
+   "upper": 0.22988,
+   "IBS": 0.116627
   },
   {
    "model": "cox",
@@ -1109,56 +1109,56 @@
   {
    "model": "rp_odds",
    "times": 12,
-   "Brier": 0.13679,
-   "se": 0.012897,
-   "lower": 0.111513,
-   "upper": 0.162067,
+   "Brier": 0.136791,
+   "se": 0.012896,
+   "lower": 0.111514,
+   "upper": 0.162068,
    "IBS": 0
   },
   {
    "model": "rp_odds",
    "times": 24,
-   "Brier": 0.211063,
-   "se": 0.010557,
-   "lower": 0.190371,
-   "upper": 0.231755,
-   "IBS": 0.068395
+   "Brier": 0.211073,
+   "se": 0.010561,
+   "lower": 0.190375,
+   "upper": 0.231772,
+   "IBS": 0.068396
   },
   {
    "model": "rp_odds",
    "times": 36,
-   "Brier": 0.211706,
-   "se": 0.009065,
-   "lower": 0.193938,
-   "upper": 0.229473,
-   "IBS": 0.115951
+   "Brier": 0.211724,
+   "se": 0.009067,
+   "lower": 0.193952,
+   "upper": 0.229495,
+   "IBS": 0.115955
   },
   {
    "model": "gengamma",
    "times": 12,
-   "Brier": 0.136783,
-   "se": 0.012913,
-   "lower": 0.111474,
-   "upper": 0.162092,
+   "Brier": 0.136781,
+   "se": 0.012909,
+   "lower": 0.11148,
+   "upper": 0.162081,
    "IBS": 0
   },
   {
    "model": "gengamma",
    "times": 24,
-   "Brier": 0.21277,
-   "se": 0.010099,
-   "lower": 0.192975,
-   "upper": 0.232564,
-   "IBS": 0.068391
+   "Brier": 0.2128,
+   "se": 0.010114,
+   "lower": 0.192977,
+   "upper": 0.232623,
+   "IBS": 0.06839
   },
   {
    "model": "gengamma",
    "times": 36,
-   "Brier": 0.212557,
-   "se": 0.008632,
-   "lower": 0.195639,
-   "upper": 0.229476,
-   "IBS": 0.116517
+   "Brier": 0.212713,
+   "se": 0.008641,
+   "lower": 0.195778,
+   "upper": 0.229649,
+   "IBS": 0.116527
   },
   {
    "model": "six",
@@ -1203,11 +1203,11 @@
    "times": 12,
    "model": "gamma",
    "reference": "Null model",
-   "delta.Brier": -0.014095,
-   "se": 0.005016,
-   "lower": -0.023926,
-   "upper": -0.004264,
-   "p": 0.004953
+   "delta.Brier": -0.014114,
+   "se": 0.005018,
+   "lower": -0.023949,
+   "upper": -0.004278,
+   "p": 0.004918
   },
   {
    "times": 12,
@@ -1233,21 +1233,21 @@
    "times": 12,
    "model": "rp_odds",
    "reference": "Null model",
-   "delta.Brier": -0.014151,
-   "se": 0.005824,
-   "lower": -0.025566,
-   "upper": -0.002736,
-   "p": 0.015113
+   "delta.Brier": -0.01415,
+   "se": 0.005827,
+   "lower": -0.02557,
+   "upper": -0.00273,
+   "p": 0.015163
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "Null model",
-   "delta.Brier": -0.014158,
-   "se": 0.005017,
-   "lower": -0.023991,
-   "upper": -0.004325,
-   "p": 0.004773
+   "delta.Brier": -0.01416,
+   "se": 0.005055,
+   "lower": -0.024068,
+   "upper": -0.004253,
+   "p": 0.00509
   },
   {
    "times": 12,
@@ -1263,11 +1263,11 @@
    "times": 12,
    "model": "gamma",
    "reference": "mhap",
-   "delta.Brier": -0.002841,
-   "se": 0.002914,
-   "lower": -0.008553,
-   "upper": 0.002871,
-   "p": 0.329636
+   "delta.Brier": -0.002859,
+   "se": 0.002915,
+   "lower": -0.008572,
+   "upper": 0.002853,
+   "p": 0.326532
   },
   {
    "times": 12,
@@ -1293,21 +1293,21 @@
    "times": 12,
    "model": "rp_odds",
    "reference": "mhap",
-   "delta.Brier": -0.002897,
-   "se": 0.003605,
-   "lower": -0.009962,
-   "upper": 0.004169,
-   "p": 0.42171
+   "delta.Brier": -0.002896,
+   "se": 0.003608,
+   "lower": -0.009967,
+   "upper": 0.004176,
+   "p": 0.422205
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "mhap",
-   "delta.Brier": -0.002904,
-   "se": 0.002905,
-   "lower": -0.008598,
-   "upper": 0.00279,
-   "p": 0.317549
+   "delta.Brier": -0.002906,
+   "se": 0.002945,
+   "lower": -0.008679,
+   "upper": 0.002867,
+   "p": 0.323786
   },
   {
    "times": 12,
@@ -1323,51 +1323,51 @@
    "times": 12,
    "model": "cox",
    "reference": "gamma",
-   "delta.Brier": 0.000405,
-   "se": 0.000615,
-   "lower": -0.000801,
-   "upper": 0.001611,
-   "p": 0.510307
+   "delta.Brier": 0.000424,
+   "se": 0.000617,
+   "lower": -0.000786,
+   "upper": 0.001633,
+   "p": 0.492596
   },
   {
    "times": 12,
    "model": "weibull",
    "reference": "gamma",
-   "delta.Brier": 0.000224,
-   "se": 0.000542,
-   "lower": -0.000839,
-   "upper": 0.001287,
-   "p": 0.679308
+   "delta.Brier": 0.000243,
+   "se": 0.000543,
+   "lower": -0.000821,
+   "upper": 0.001307,
+   "p": 0.654781
   },
   {
    "times": 12,
    "model": "rp_odds",
    "reference": "gamma",
-   "delta.Brier": -5.6e-05,
+   "delta.Brier": -3.6e-05,
    "se": 0.001112,
-   "lower": -0.002235,
-   "upper": 0.002124,
-   "p": 0.960109
+   "lower": -0.002215,
+   "upper": 0.002143,
+   "p": 0.974073
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "gamma",
-   "delta.Brier": -6.3e-05,
-   "se": 4e-05,
-   "lower": -0.000142,
-   "upper": 1.6e-05,
-   "p": 0.117363
+   "delta.Brier": -4.7e-05,
+   "se": 5.1e-05,
+   "lower": -0.000146,
+   "upper": 5.2e-05,
+   "p": 0.355899
   },
   {
    "times": 12,
    "model": "six",
    "reference": "gamma",
-   "delta.Brier": 0.001867,
+   "delta.Brier": 0.001885,
    "se": 0.002547,
-   "lower": -0.003126,
-   "upper": 0.006859,
-   "p": 0.463652
+   "lower": -0.003107,
+   "upper": 0.006878,
+   "p": 0.45924
   },
   {
    "times": 12,
@@ -1383,21 +1383,21 @@
    "times": 12,
    "model": "rp_odds",
    "reference": "cox",
-   "delta.Brier": -0.000461,
-   "se": 0.001681,
-   "lower": -0.003756,
-   "upper": 0.002835,
-   "p": 0.784131
+   "delta.Brier": -0.00046,
+   "se": 0.001684,
+   "lower": -0.00376,
+   "upper": 0.00284,
+   "p": 0.784839
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "cox",
-   "delta.Brier": -0.000468,
-   "se": 0.000624,
-   "lower": -0.001691,
-   "upper": 0.000755,
-   "p": 0.453352
+   "delta.Brier": -0.00047,
+   "se": 0.000663,
+   "lower": -0.001769,
+   "upper": 0.000829,
+   "p": 0.478081
   },
   {
    "times": 12,
@@ -1413,21 +1413,21 @@
    "times": 12,
    "model": "rp_odds",
    "reference": "weibull",
-   "delta.Brier": -0.00028,
-   "se": 0.00162,
-   "lower": -0.003455,
-   "upper": 0.002896,
-   "p": 0.862895
+   "delta.Brier": -0.000279,
+   "se": 0.001622,
+   "lower": -0.003459,
+   "upper": 0.002901,
+   "p": 0.863521
   },
   {
    "times": 12,
    "model": "gengamma",
    "reference": "weibull",
-   "delta.Brier": -0.000287,
-   "se": 0.000552,
-   "lower": -0.001369,
-   "upper": 0.000795,
-   "p": 0.603009
+   "delta.Brier": -0.000289,
+   "se": 0.000589,
+   "lower": -0.001443,
+   "upper": 0.000865,
+   "p": 0.623058
   },
   {
    "times": 12,
@@ -1443,31 +1443,31 @@
    "times": 12,
    "model": "gengamma",
    "reference": "rp_odds",
-   "delta.Brier": -7.399686e-06,
-   "se": 0.001095,
-   "lower": -0.002155,
-   "upper": 0.00214,
-   "p": 0.994611
+   "delta.Brier": -1.1e-05,
+   "se": 0.001064,
+   "lower": -0.002095,
+   "upper": 0.002074,
+   "p": 0.9921
   },
   {
    "times": 12,
    "model": "six",
    "reference": "rp_odds",
-   "delta.Brier": 0.001922,
-   "se": 0.003212,
-   "lower": -0.004373,
-   "upper": 0.008218,
-   "p": 0.549505
+   "delta.Brier": 0.001921,
+   "se": 0.003215,
+   "lower": -0.004379,
+   "upper": 0.008222,
+   "p": 0.550028
   },
   {
    "times": 12,
    "model": "six",
    "reference": "gengamma",
-   "delta.Brier": 0.00193,
-   "se": 0.002545,
-   "lower": -0.003059,
-   "upper": 0.006918,
-   "p": 0.448329
+   "delta.Brier": 0.001932,
+   "se": 0.002574,
+   "lower": -0.003113,
+   "upper": 0.006977,
+   "p": 0.452909
   },
   {
    "times": 24,
@@ -1483,11 +1483,11 @@
    "times": 24,
    "model": "gamma",
    "reference": "Null model",
-   "delta.Brier": -0.034648,
-   "se": 0.008893,
-   "lower": -0.052079,
-   "upper": -0.017218,
-   "p": 9.8e-05
+   "delta.Brier": -0.034691,
+   "se": 0.008892,
+   "lower": -0.052119,
+   "upper": -0.017264,
+   "p": 9.6e-05
   },
   {
    "times": 24,
@@ -1513,21 +1513,21 @@
    "times": 24,
    "model": "rp_odds",
    "reference": "Null model",
-   "delta.Brier": -0.036682,
-   "se": 0.009474,
-   "lower": -0.055251,
-   "upper": -0.018113,
-   "p": 0.000108
+   "delta.Brier": -0.036672,
+   "se": 0.009477,
+   "lower": -0.055246,
+   "upper": -0.018097,
+   "p": 0.000109
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "Null model",
-   "delta.Brier": -0.034975,
-   "se": 0.008871,
-   "lower": -0.052362,
-   "upper": -0.017589,
-   "p": 8.1e-05
+   "delta.Brier": -0.034945,
+   "se": 0.008889,
+   "lower": -0.052367,
+   "upper": -0.017523,
+   "p": 8.4e-05
   },
   {
    "times": 24,
@@ -1543,11 +1543,11 @@
    "times": 24,
    "model": "gamma",
    "reference": "mhap",
-   "delta.Brier": -0.003343,
-   "se": 0.0044,
-   "lower": -0.011966,
-   "upper": 0.005281,
-   "p": 0.447429
+   "delta.Brier": -0.003386,
+   "se": 0.004395,
+   "lower": -0.011999,
+   "upper": 0.005228,
+   "p": 0.441087
   },
   {
    "times": 24,
@@ -1573,21 +1573,21 @@
    "times": 24,
    "model": "rp_odds",
    "reference": "mhap",
-   "delta.Brier": -0.005376,
-   "se": 0.004801,
-   "lower": -0.014786,
-   "upper": 0.004034,
-   "p": 0.26284
+   "delta.Brier": -0.005366,
+   "se": 0.004803,
+   "lower": -0.01478,
+   "upper": 0.004049,
+   "p": 0.263974
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "mhap",
-   "delta.Brier": -0.00367,
-   "se": 0.004377,
-   "lower": -0.012249,
-   "upper": 0.00491,
-   "p": 0.401863
+   "delta.Brier": -0.003639,
+   "se": 0.004399,
+   "lower": -0.012261,
+   "upper": 0.004983,
+   "p": 0.408082
   },
   {
    "times": 24,
@@ -1603,51 +1603,51 @@
    "times": 24,
    "model": "cox",
    "reference": "gamma",
-   "delta.Brier": -2.5e-05,
-   "se": 0.000763,
-   "lower": -0.00152,
-   "upper": 0.001469,
-   "p": 0.97359
+   "delta.Brier": 1.8e-05,
+   "se": 0.000761,
+   "lower": -0.001474,
+   "upper": 0.001509,
+   "p": 0.981535
   },
   {
    "times": 24,
    "model": "weibull",
    "reference": "gamma",
-   "delta.Brier": 0.002829,
-   "se": 0.000907,
-   "lower": 0.001051,
-   "upper": 0.004607,
-   "p": 0.001816
+   "delta.Brier": 0.002872,
+   "se": 0.000904,
+   "lower": 0.001101,
+   "upper": 0.004643,
+   "p": 0.001485
   },
   {
    "times": 24,
    "model": "rp_odds",
    "reference": "gamma",
-   "delta.Brier": -0.002033,
+   "delta.Brier": -0.00198,
    "se": 0.001411,
-   "lower": -0.004798,
-   "upper": 0.000732,
-   "p": 0.149499
+   "lower": -0.004745,
+   "upper": 0.000784,
+   "p": 0.16037
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "gamma",
-   "delta.Brier": -0.000327,
-   "se": 9.3e-05,
-   "lower": -0.00051,
-   "upper": -0.000144,
-   "p": 0.000466
+   "delta.Brier": -0.000254,
+   "se": 8e-05,
+   "lower": -0.000411,
+   "upper": -9.7e-05,
+   "p": 0.001551
   },
   {
    "times": 24,
    "model": "six",
    "reference": "gamma",
-   "delta.Brier": -7.4e-05,
+   "delta.Brier": -3.1e-05,
    "se": 0.004466,
-   "lower": -0.008828,
-   "upper": 0.008679,
-   "p": 0.986744
+   "lower": -0.008785,
+   "upper": 0.008722,
+   "p": 0.9944
   },
   {
    "times": 24,
@@ -1663,21 +1663,21 @@
    "times": 24,
    "model": "rp_odds",
    "reference": "cox",
-   "delta.Brier": -0.002008,
+   "delta.Brier": -0.001998,
    "se": 0.001964,
-   "lower": -0.005858,
-   "upper": 0.001842,
-   "p": 0.306605
+   "lower": -0.005848,
+   "upper": 0.001853,
+   "p": 0.309175
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "cox",
-   "delta.Brier": -0.000302,
-   "se": 0.000769,
-   "lower": -0.001809,
-   "upper": 0.001206,
-   "p": 0.694955
+   "delta.Brier": -0.000271,
+   "se": 0.000774,
+   "lower": -0.001787,
+   "upper": 0.001245,
+   "p": 0.725804
   },
   {
    "times": 24,
@@ -1693,21 +1693,21 @@
    "times": 24,
    "model": "rp_odds",
    "reference": "weibull",
-   "delta.Brier": -0.004862,
-   "se": 0.002252,
-   "lower": -0.009276,
-   "upper": -0.000449,
-   "p": 0.030831
+   "delta.Brier": -0.004852,
+   "se": 0.002251,
+   "lower": -0.009263,
+   "upper": -0.000441,
+   "p": 0.031108
   },
   {
    "times": 24,
    "model": "gengamma",
    "reference": "weibull",
-   "delta.Brier": -0.003156,
-   "se": 0.000973,
-   "lower": -0.005063,
-   "upper": -0.001248,
-   "p": 0.001185
+   "delta.Brier": -0.003126,
+   "se": 0.00098,
+   "lower": -0.005046,
+   "upper": -0.001205,
+   "p": 0.001428
   },
   {
    "times": 24,
@@ -1723,31 +1723,31 @@
    "times": 24,
    "model": "gengamma",
    "reference": "rp_odds",
-   "delta.Brier": 0.001706,
-   "se": 0.001349,
-   "lower": -0.000938,
-   "upper": 0.004351,
-   "p": 0.206018
+   "delta.Brier": 0.001726,
+   "se": 0.001347,
+   "lower": -0.000914,
+   "upper": 0.004367,
+   "p": 0.200076
   },
   {
    "times": 24,
    "model": "six",
    "reference": "rp_odds",
-   "delta.Brier": 0.001959,
-   "se": 0.004782,
-   "lower": -0.007413,
-   "upper": 0.011331,
-   "p": 0.682033
+   "delta.Brier": 0.001949,
+   "se": 0.004785,
+   "lower": -0.00743,
+   "upper": 0.011328,
+   "p": 0.683823
   },
   {
    "times": 24,
    "model": "six",
    "reference": "gengamma",
-   "delta.Brier": 0.000253,
-   "se": 0.004446,
-   "lower": -0.008461,
-   "upper": 0.008966,
-   "p": 0.954683
+   "delta.Brier": 0.000222,
+   "se": 0.004456,
+   "lower": -0.008511,
+   "upper": 0.008956,
+   "p": 0.960204
   },
   {
    "times": 36,
@@ -1763,11 +1763,11 @@
    "times": 36,
    "model": "gamma",
    "reference": "Null model",
-   "delta.Brier": -0.016786,
-   "se": 0.010674,
-   "lower": -0.037706,
-   "upper": 0.004134,
-   "p": 0.11579
+   "delta.Brier": -0.01679,
+   "se": 0.010663,
+   "lower": -0.03769,
+   "upper": 0.004109,
+   "p": 0.115352
   },
   {
    "times": 36,
@@ -1793,21 +1793,21 @@
    "times": 36,
    "model": "rp_odds",
    "reference": "Null model",
-   "delta.Brier": -0.01804,
-   "se": 0.010897,
-   "lower": -0.039398,
-   "upper": 0.003317,
-   "p": 0.097817
+   "delta.Brier": -0.018023,
+   "se": 0.0109,
+   "lower": -0.039387,
+   "upper": 0.003342,
+   "p": 0.098254
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "Null model",
-   "delta.Brier": -0.017189,
-   "se": 0.010623,
-   "lower": -0.03801,
-   "upper": 0.003632,
-   "p": 0.105656
+   "delta.Brier": -0.017033,
+   "se": 0.010632,
+   "lower": -0.037871,
+   "upper": 0.003805,
+   "p": 0.109136
   },
   {
    "times": 36,
@@ -1823,11 +1823,11 @@
    "times": 36,
    "model": "gamma",
    "reference": "mhap",
-   "delta.Brier": 0.004634,
-   "se": 0.005114,
-   "lower": -0.005388,
-   "upper": 0.014657,
-   "p": 0.364784
+   "delta.Brier": 0.004631,
+   "se": 0.005104,
+   "lower": -0.005374,
+   "upper": 0.014635,
+   "p": 0.364297
   },
   {
    "times": 36,
@@ -1853,21 +1853,21 @@
    "times": 36,
    "model": "rp_odds",
    "reference": "mhap",
-   "delta.Brier": 0.00338,
-   "se": 0.005073,
-   "lower": -0.006562,
-   "upper": 0.013322,
-   "p": 0.505151
+   "delta.Brier": 0.003398,
+   "se": 0.005076,
+   "lower": -0.00655,
+   "upper": 0.013346,
+   "p": 0.503181
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "mhap",
-   "delta.Brier": 0.004232,
-   "se": 0.005065,
-   "lower": -0.005696,
-   "upper": 0.01416,
-   "p": 0.403453
+   "delta.Brier": 0.004388,
+   "se": 0.005086,
+   "lower": -0.005581,
+   "upper": 0.014357,
+   "p": 0.38832
   },
   {
    "times": 36,
@@ -1883,51 +1883,51 @@
    "times": 36,
    "model": "cox",
    "reference": "gamma",
-   "delta.Brier": -0.001065,
-   "se": 0.000834,
-   "lower": -0.0027,
-   "upper": 0.000569,
-   "p": 0.201474
+   "delta.Brier": -0.001061,
+   "se": 0.000822,
+   "lower": -0.002673,
+   "upper": 0.00055,
+   "p": 0.196764
   },
   {
    "times": 36,
    "model": "weibull",
    "reference": "gamma",
-   "delta.Brier": 0.003018,
-   "se": 0.000912,
-   "lower": 0.00123,
-   "upper": 0.004805,
-   "p": 0.000938
+   "delta.Brier": 0.003022,
+   "se": 0.000909,
+   "lower": 0.00124,
+   "upper": 0.004803,
+   "p": 0.000886
   },
   {
    "times": 36,
    "model": "rp_odds",
    "reference": "gamma",
-   "delta.Brier": -0.001254,
-   "se": 0.001328,
-   "lower": -0.003856,
-   "upper": 0.001348,
-   "p": 0.344881
+   "delta.Brier": -0.001232,
+   "se": 0.001331,
+   "lower": -0.00384,
+   "upper": 0.001376,
+   "p": 0.354356
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "gamma",
-   "delta.Brier": -0.000402,
-   "se": 0.000115,
-   "lower": -0.000628,
-   "upper": -0.000177,
-   "p": 0.000458
+   "delta.Brier": -0.000243,
+   "se": 7.3e-05,
+   "lower": -0.000387,
+   "upper": -9.9e-05,
+   "p": 0.000928
   },
   {
    "times": 36,
    "model": "six",
    "reference": "gamma",
-   "delta.Brier": -0.006533,
-   "se": 0.005534,
+   "delta.Brier": -0.006529,
+   "se": 0.005536,
    "lower": -0.01738,
-   "upper": 0.004314,
-   "p": 0.237818
+   "upper": 0.004321,
+   "p": 0.238251
   },
   {
    "times": 36,
@@ -1943,21 +1943,21 @@
    "times": 36,
    "model": "rp_odds",
    "reference": "cox",
-   "delta.Brier": -0.000189,
+   "delta.Brier": -0.000171,
    "se": 0.001887,
-   "lower": -0.003887,
-   "upper": 0.003509,
-   "p": 0.920318
+   "lower": -0.003869,
+   "upper": 0.003527,
+   "p": 0.927814
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "cox",
-   "delta.Brier": 0.000663,
-   "se": 0.000829,
-   "lower": -0.000962,
-   "upper": 0.002288,
-   "p": 0.42387
+   "delta.Brier": 0.000819,
+   "se": 0.000813,
+   "lower": -0.000775,
+   "upper": 0.002412,
+   "p": 0.313979
   },
   {
    "times": 36,
@@ -1973,21 +1973,21 @@
    "times": 36,
    "model": "rp_odds",
    "reference": "weibull",
-   "delta.Brier": -0.004272,
-   "se": 0.002094,
-   "lower": -0.008375,
-   "upper": -0.000168,
-   "p": 0.04131
+   "delta.Brier": -0.004254,
+   "se": 0.002092,
+   "lower": -0.008354,
+   "upper": -0.000154,
+   "p": 0.041977
   },
   {
    "times": 36,
    "model": "gengamma",
    "reference": "weibull",
-   "delta.Brier": -0.00342,
-   "se": 0.000999,
-   "lower": -0.005379,
-   "upper": -0.001461,
-   "p": 0.000621
+   "delta.Brier": -0.003264,
+   "se": 0.00098,
+   "lower": -0.005184,
+   "upper": -0.001345,
+   "p": 0.00086
   },
   {
    "times": 36,
@@ -2003,31 +2003,31 @@
    "times": 36,
    "model": "gengamma",
    "reference": "rp_odds",
-   "delta.Brier": 0.000852,
-   "se": 0.001254,
-   "lower": -0.001606,
-   "upper": 0.003309,
-   "p": 0.497055
+   "delta.Brier": 0.00099,
+   "se": 0.001282,
+   "lower": -0.001522,
+   "upper": 0.003501,
+   "p": 0.440017
   },
   {
    "times": 36,
    "model": "six",
    "reference": "rp_odds",
-   "delta.Brier": -0.005279,
-   "se": 0.005478,
-   "lower": -0.016015,
-   "upper": 0.005457,
-   "p": 0.335204
+   "delta.Brier": -0.005297,
+   "se": 0.005482,
+   "lower": -0.016042,
+   "upper": 0.005449,
+   "p": 0.333992
   },
   {
    "times": 36,
    "model": "six",
    "reference": "gengamma",
-   "delta.Brier": -0.006131,
-   "se": 0.005488,
-   "lower": -0.016887,
-   "upper": 0.004626,
-   "p": 0.26399
+   "delta.Brier": -0.006286,
+   "se": 0.005505,
+   "lower": -0.017076,
+   "upper": 0.004504,
+   "p": 0.253501
   }
  ],
  "mhap_pub_score": {
@@ -2036,36 +2036,329 @@
   "auc36": 0.708686,
   "brier36": 0.202865
  },
+ "published": {
+  "t12": {
+   "auc": [
+    {
+     "model": "mhap_pub",
+     "times": 12,
+     "AUC": 0.72223,
+     "se": 0.033277,
+     "lower": 0.657007,
+     "upper": 0.787452
+    },
+    {
+     "model": "gamma",
+     "times": 12,
+     "AUC": 0.716481,
+     "se": 0.034654,
+     "lower": 0.64856,
+     "upper": 0.784402
+    },
+    {
+     "model": "mhap_dev",
+     "times": 12,
+     "AUC": 0.72223,
+     "se": 0.033277,
+     "lower": 0.657007,
+     "upper": 0.787452
+    }
+   ],
+   "auc_contrasts": [
+    {
+     "times": 12,
+     "model": "gamma",
+     "reference": "mhap_pub",
+     "delta.AUC": -0.005749,
+     "se": 0.02014,
+     "lower": -0.045222,
+     "upper": 0.033724,
+     "p": 0.7753
+    },
+    {
+     "times": 12,
+     "model": "mhap_dev",
+     "reference": "mhap_pub",
+     "delta.AUC": 0,
+     "se": 0,
+     "lower": 0,
+     "upper": 0
+    },
+    {
+     "times": 12,
+     "model": "mhap_dev",
+     "reference": "gamma",
+     "delta.AUC": 0.005749,
+     "se": 0.02014,
+     "lower": -0.033724,
+     "upper": 0.045222,
+     "p": 0.7753
+    }
+   ],
+   "brier": [
+    {
+     "model": "mhap_pub",
+     "times": 12,
+     "Brier": 0.136975,
+     "se": 0.01075,
+     "lower": 0.115905,
+     "upper": 0.158044
+    },
+    {
+     "model": "gamma",
+     "times": 12,
+     "Brier": 0.136827,
+     "se": 0.012918,
+     "lower": 0.111509,
+     "upper": 0.162146
+    },
+    {
+     "model": "mhap_dev",
+     "times": 12,
+     "Brier": 0.139687,
+     "se": 0.012875,
+     "lower": 0.114452,
+     "upper": 0.164921
+    }
+   ],
+   "brier_contrasts": [
+    {
+     "times": 12,
+     "model": "gamma",
+     "reference": "mhap_pub",
+     "delta.Brier": -0.000148,
+     "se": 0.003271,
+     "lower": -0.006558,
+     "upper": 0.006263,
+     "p": 0.964014
+    },
+    {
+     "times": 12,
+     "model": "mhap_dev",
+     "reference": "mhap_pub",
+     "delta.Brier": 0.002712,
+     "se": 0.002604,
+     "lower": -0.002392,
+     "upper": 0.007816,
+     "p": 0.297724
+    },
+    {
+     "times": 12,
+     "model": "mhap_dev",
+     "reference": "gamma",
+     "delta.Brier": 0.002859,
+     "se": 0.002915,
+     "lower": -0.002853,
+     "upper": 0.008572,
+     "p": 0.326532
+    }
+   ]
+  },
+  "t36": {
+   "auc": [
+    {
+     "model": "mhap_pub",
+     "times": 36,
+     "AUC": 0.708686,
+     "se": 0.029665,
+     "lower": 0.650544,
+     "upper": 0.766828
+    },
+    {
+     "model": "gamma",
+     "times": 36,
+     "AUC": 0.700336,
+     "se": 0.028817,
+     "lower": 0.643855,
+     "upper": 0.756817
+    },
+    {
+     "model": "mhap_dev",
+     "times": 36,
+     "AUC": 0.711486,
+     "se": 0.029624,
+     "lower": 0.653423,
+     "upper": 0.769548
+    }
+   ],
+   "auc_contrasts": [
+    {
+     "times": 36,
+     "model": "gamma",
+     "reference": "mhap_pub",
+     "delta.AUC": -0.00835,
+     "se": 0.018738,
+     "lower": -0.045076,
+     "upper": 0.028376,
+     "p": 0.65587
+    },
+    {
+     "times": 36,
+     "model": "mhap_dev",
+     "reference": "mhap_pub",
+     "delta.AUC": 0.0028,
+     "se": 0.002347,
+     "lower": -0.001801,
+     "upper": 0.007401,
+     "p": 0.23299
+    },
+    {
+     "times": 36,
+     "model": "mhap_dev",
+     "reference": "gamma",
+     "delta.AUC": 0.01115,
+     "se": 0.018877,
+     "lower": -0.025848,
+     "upper": 0.048148,
+     "p": 0.554746
+    }
+   ],
+   "brier": [
+    {
+     "model": "mhap_pub",
+     "times": 36,
+     "Brier": 0.202865,
+     "se": 0.008301,
+     "lower": 0.186594,
+     "upper": 0.219135
+    },
+    {
+     "model": "gamma",
+     "times": 36,
+     "Brier": 0.212956,
+     "se": 0.008635,
+     "lower": 0.196032,
+     "upper": 0.22988
+    },
+    {
+     "model": "mhap_dev",
+     "times": 36,
+     "Brier": 0.208325,
+     "se": 0.007476,
+     "lower": 0.193673,
+     "upper": 0.222978
+    }
+   ],
+   "brier_contrasts": [
+    {
+     "times": 36,
+     "model": "gamma",
+     "reference": "mhap_pub",
+     "delta.Brier": 0.010091,
+     "se": 0.006021,
+     "lower": -0.001709,
+     "upper": 0.021892,
+     "p": 0.093719
+    },
+    {
+     "times": 36,
+     "model": "mhap_dev",
+     "reference": "mhap_pub",
+     "delta.Brier": 0.005461,
+     "se": 0.002481,
+     "lower": 0.000598,
+     "upper": 0.010323,
+     "p": 0.027726
+    },
+    {
+     "times": 36,
+     "model": "mhap_dev",
+     "reference": "gamma",
+     "delta.Brier": -0.004631,
+     "se": 0.005104,
+     "lower": -0.014635,
+     "upper": 0.005374,
+     "p": 0.364297
+    }
+   ]
+  }
+ },
+ "citl": {
+  "gamma": {
+   "t12": [
+    0.185263,
+    0.14857,
+    0.036693,
+    1.246976
+   ],
+   "t24": [
+    0.452513,
+    0.370204,
+    0.08231,
+    1.222336
+   ],
+   "t36": [
+    0.642316,
+    0.55394,
+    0.088375,
+    1.15954
+   ]
+  },
+  "mhap_dev": {
+   "t12": [
+    0.185263,
+    0.149357,
+    0.035907,
+    1.240409
+   ],
+   "t24": [
+    0.452513,
+    0.375099,
+    0.077414,
+    1.206384
+   ],
+   "t36": [
+    0.642316,
+    0.560886,
+    0.081429,
+    1.14518
+   ]
+  },
+  "mhap_pub": {
+   "t12": [
+    0.185263,
+    0.204839,
+    -0.019576,
+    0.904434
+   ],
+   "t36": [
+    0.642316,
+    0.609753,
+    0.032563,
+    1.053403
+   ]
+  }
+ },
  "ibs_diff": {
   "mhap": [
-   -0.002123,
-   -0.007574,
-   0.003357,
-   0.454
+   -0.002144,
+   -0.007533,
+   0.003197,
+   0.414
   ],
   "cox": [
-   -0.000439,
-   -0.001356,
-   0.000533,
-   0.386
+   -0.00046,
+   -0.001388,
+   0.00051,
+   0.319
   ],
   "weibull": [
-   -0.001628,
-   -0.002564,
-   -0.000671,
-   0.003
+   -0.001649,
+   -0.002645,
+   -0.000767,
+   0.0005
   ],
   "rp_odds": [
-   0.001181,
-   -0.000467,
-   0.002774,
-   0.147
+   0.001153,
+   -0.000377,
+   0.002821,
+   0.151
   ],
   "six": [
-   8.6e-05,
-   -0.004783,
-   0.005442,
-   0.959
+   6.5e-05,
+   -0.005345,
+   0.005447,
+   0.995
   ]
  },
  "c_diff": {
@@ -2076,19 +2369,19 @@
     -0.007858
    ],
    [
-    -0.029493,
-    -0.029493,
-    -0.029493
+    -0.0303,
+    -0.0303,
+    -0.0303
    ],
    [
-    0.014844,
-    0.014844,
-    0.014844
+    0.013418,
+    0.013418,
+    0.013418
    ],
    [
-    0.477,
-    0.477,
-    0.477
+    0.483,
+    0.483,
+    0.483
    ]
   ],
   "cox": [
@@ -2098,19 +2391,19 @@
     0.003219
    ],
    [
-    0.000783,
-    0.000783,
-    0.000783
+    0.000716,
+    0.000716,
+    0.000716
    ],
    [
-    0.005833,
-    0.005833,
-    0.005833
+    0.005709,
+    0.005709,
+    0.005709
    ],
    [
-    0.007,
-    0.007,
-    0.007
+    0.01,
+    0.01,
+    0.01
    ]
   ],
   "six": [
@@ -2120,60 +2413,79 @@
     -0.00248
    ],
    [
-    -0.024324,
-    -0.024324,
-    -0.024324
+    -0.023743,
+    -0.023743,
+    -0.023743
    ],
    [
-    0.018006,
-    0.018006,
-    0.018006
+    0.018167,
+    0.018167,
+    0.018167
    ],
    [
-    0.8,
-    0.8,
-    0.8
+    0.813,
+    0.813,
+    0.813
    ]
   ]
  },
+ "c_diff_pub": {
+  "t12": [
+   -0.007858,
+   -0.0303,
+   0.013418,
+   0.483
+  ],
+  "t36": [
+   -0.005977,
+   -0.027323,
+   0.015287,
+   0.592
+  ]
+ },
+ "c_pub_vs_gamma": {
+  "C_gamma": 0.663237,
+  "C_pub12": 0.671095,
+  "C_pub36": 0.669215
+ },
  "added_info": {
   "gamma_given_mhap": [
-   8.282666,
-   0.004003
+   8.321555,
+   0.003918
   ],
   "mhap_given_gamma": [
-   6.063042,
-   0.013804
+   5.997061,
+   0.01433
   ]
  },
  "nri24": [
-  0.329724,
-  0.084416,
-  0.245308
+  0.331599,
+  0.095832,
+  0.235767
  ],
  "nri24_ci": [
   [
-   0.137861,
-   -0.067485,
-   0.114736
+   0.138412,
+   -0.066522,
+   0.106887
   ],
   [
-   0.52831,
-   0.223234,
-   0.376029
+   0.525705,
+   0.253674,
+   0.368506
   ]
  ],
  "nri12": [
-  0.306947,
-  -0.017452,
-  0.324398
+  0.328653,
+  0.010623,
+  0.31803
  ],
  "dca": {
   "t12": [
    {
     "pt": 0.1,
     "all": 0.094737,
-    "gamma": 0.097117,
+    "gamma": 0.097407,
     "cox": 0.10213,
     "mhap": 0.103201
    },
@@ -2294,7 +2606,7 @@
    {
     "pt": 0.2,
     "all": 0.315642,
-    "gamma": 0.302868,
+    "gamma": 0.303582,
     "cox": 0.312016,
     "mhap": 0.327886
    },
@@ -2336,7 +2648,7 @@
    {
     "pt": 0.5,
     "all": -0.094974,
-    "gamma": 0.125581,
+    "gamma": 0.128179,
     "cox": 0.122984,
     "mhap": 0.090909
    },
@@ -2387,27 +2699,27 @@
  "cal5": {
   "gamma24": [
    [
-    0.170177,
+    0.170405,
     0.28013,
     77
    ],
    [
-    0.246664,
+    0.246812,
     0.274268,
     77
    ],
    [
-    0.336266,
-    0.35267,
+    0.336472,
+    0.338825,
     77
    ],
    [
-    0.43398,
-    0.549735,
+    0.43375,
+    0.563043,
     77
    ],
    [
-    0.663415,
+    0.663579,
     0.80746,
     77
    ]
@@ -2468,27 +2780,27 @@
   ],
   "gamma12": [
    [
-    0.052113,
+    0.052188,
     0.091787,
     77
    ],
    [
-    0.080497,
+    0.080548,
     0.090909,
     77
    ],
    [
-    0.118099,
+    0.118185,
     0.105457,
     77
    ],
    [
-    0.165034,
+    0.164904,
     0.233766,
     77
    ],
    [
-    0.326885,
+    0.327026,
     0.402597,
     77
    ]

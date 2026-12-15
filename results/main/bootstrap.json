@@ -1,0 +1,106 @@
+{
+ "B": 200,
+ "n_ok": 200,
+ "errors": {},
+ "minutes": 10.553085,
+ "original": {
+  "SEL": [
+   "lafp",
+   "alb",
+   "lbili",
+   "lcr",
+   "hgb",
+   "size",
+   "smoking",
+   "multi",
+   "varices",
+   "dm"
+  ],
+  "family": "gamma",
+  "nonlinear": "afp",
+  "apparent": {
+   "C": 0.647768,
+   "IBS": 0.157034,
+   "slope": 0.990216
+  }
+ },
+ "optimism": {
+  "C": 0.022176,
+  "IBS": -0.006989,
+  "slope": 0.17327
+ },
+ "optimism_sd": {
+  "C": 0.013428,
+  "IBS": 0.005852,
+  "slope": 0.120529
+ },
+ "corrected": {
+  "C": 0.625592,
+  "IBS": 0.164024,
+  "slope": 0.816946
+ },
+ "mean_apparent_boot": {
+  "C": 0.664527,
+  "IBS": 0.151968,
+  "slope": 1.004177
+ },
+ "mean_test": {
+  "C": 0.642351,
+  "IBS": 0.158957,
+  "slope": 0.830908
+ },
+ "inclusion": {
+  "age": 0.17,
+  "lafp": 1,
+  "alb": 0.585,
+  "lbili": 0.77,
+  "inr": 0.53,
+  "lcr": 0.585,
+  "plt": 0.32,
+  "hgb": 0.8,
+  "size": 0.995,
+  "male": 0.265,
+  "daa": 0.295,
+  "dm": 0.61,
+  "htn": 0.37,
+  "smoking": 0.945,
+  "ps1": 0.15,
+  "childB": 0.33,
+  "multi": 0.855,
+  "varices": 0.96,
+  "ascites": 0.495
+ },
+ "n_distinct_sets": 194,
+ "most_common_set": "alb+dm+hgb+inr+lafp+lbili+male+multi+size+smoking+varices",
+ "most_common_freq": 0.01,
+ "original_set_freq": 0,
+ "family_freq": {
+  "gamma": 0.52,
+  "gengamma": 0.045,
+  "loglogistic": 0.065,
+  "lognormal": 0.005,
+  "weibull": 0.365
+ },
+ "afp_form_freq": {
+  "FP1 0.5": 0.01,
+  "FP2 -0.5,0": 0.33,
+  "FP2 -1,0": 0.27,
+  "FP2 -2,0": 0.02,
+  "FP2 0,3": 0.015,
+  "FP2 0.5,1": 0.085,
+  "FP2 0.5,2": 0.005,
+  "FP2 0.5,3": 0.005,
+  "a_priori": 0.26
+ },
+ "nonlinear_freq": {
+  "afp": 0.74,
+  "age": 0.06,
+  "alb": 0.27,
+  "bili": 0.28,
+  "cr": 0.045,
+  "hgb": 0.125,
+  "inr": 0.155,
+  "plt": 0.175,
+  "size": 0.395
+ }
+}

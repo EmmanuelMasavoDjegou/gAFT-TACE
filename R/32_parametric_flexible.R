@@ -1,6 +1,6 @@
-# 32_parametric_flexible.R : development cohort only, using the linear predictor terms chosen in the Cox analysis (script 31).
+# 32_parametric_flexible.R : parametric and flexible parametric models on the development cohort, using the Cox-selected terms (script 31).
 # Standard parametric PH/AFT/PO models, gamma and generalized gamma (with nested likelihood-ratio tests), Royston-Parmar PH and PO
-# spline models (0-5 knots), piecewise exponential models; one full-likelihood AIC/BIC table ; Cox vs Weibull standard-error comparison;
+# spline models (0-5 knots), piecewise exponential models; one full-likelihood AIC/BIC table; 5.9 standard-error comparison;
 # explained variation R2_P; exploratory PH / AFT / PO plots by group.
 suppressMessages(library(jsonlite)); source("R/utils_models.R"); set.seed(7)
 I <- readRDS("data/_imputed_main.rds"); dev <- I$dev; CX <- readRDS("results/main/cox_fit.rds"); list2env(CX[c("SEL", "spec", "inv")], globalenv()); make_X <- CX$make_X; environment(make_X) <- globalenv()
@@ -9,7 +9,12 @@ TERMS <- CX$TERMS; DD <- cbind(dev[c("time", "status")], make_X(dev)); P <- list
 # ---- standard families ----
 for (dz in c("exponential", "weibull", "loglogistic", "lognormal")) M[[dz]] <- fit_sr(DD, TERMS, dz)
 M$gompertz <- fit_gompertz(DD, TERMS)
-M$gamma <- fit_gg(DD, TERMS, "gamma"); M$gengamma <- fit_gg(DD, TERMS, "none")
+M$gamma <- fit_gg(DD, TERMS, "gamma")
+# generalized gamma from two starts (default and the gamma solution with Q = sigma); the better optimum is kept, so the GG
+# log-likelihood can never fall below that of its gamma special case
+gg_a <- fit_gg(DD, TERMS, "none"); gg_b <- fit_gg(DD, TERMS, "none", start = c(M$gamma$par, Q = M$gamma$sigma))
+M$gengamma <- if (gg_b$loglik > gg_a$loglik) gg_b else gg_a
+P_gg_starts <- c(default = gg_a$loglik, from_gamma = gg_b$loglik)
 M$gg_weibull <- fit_gg(DD, TERMS, "weibull"); M$gg_lognormal <- fit_gg(DD, TERMS, "lognormal")
 # likelihood-convention checks: the generic fitter and survreg must agree for the same model
 P$convention <- list(weibull_survreg = M$weibull$loglik, weibull_generic = M$gg_weibull$loglik,
@@ -24,12 +29,15 @@ lab <- function(k) switch(k, exponential = "Exponential (PH/AFT)", weibull = "We
   if (grepl("^rp_h", k)) paste0("Royston-Parmar PH, ", sub("rp_h", "", k), " knots") else if (grepl("^rp_o", k)) paste0("Royston-Parmar PO, ", sub("rp_o", "", k), " knots")
   else paste0("Piecewise exponential, ", sub("pwe", "", k), " intervals"))
 tab <- do.call(rbind, lapply(names(M), function(k) { l <- lab(k); if (is.na(l)) return(NULL)
-  data.frame(key = k, model = l, k = M[[k]]$k, loglik = M[[k]]$loglik, AIC = M[[k]]$AIC, BIC = M[[k]]$BIC) }))
-tab$dAIC <- tab$AIC - min(tab$AIC); tab$dBIC <- tab$BIC - min(tab$BIC); tab <- tab[order(tab$AIC), ]; P$aic_table <- tab
+  data.frame(key = k, model = l, k = M[[k]]$k, loglik = M[[k]]$loglik, AIC = M[[k]]$AIC, BIC = M[[k]]$BIC, BIC_d = M[[k]]$BIC_d) }))
+tab$dAIC <- tab$AIC - min(tab$AIC); tab$dBIC <- tab$BIC - min(tab$BIC); tab$dBIC_d <- tab$BIC_d - min(tab$BIC_d); tab <- tab[order(tab$AIC), ]; P$aic_table <- tab
+P$n_obs <- nrow(DD); P$n_events <- sum(DD$status); P$gg_starts <- P_gg_starts
+# optimizer diagnostics for every custom fit: convergence code, starts reaching the optimum, max |gradient|, Hessian checks
+P$fit_diag <- lapply(M[sapply(M, function(m) !is.null(m$diag))], function(m) m$diag)
 
 # ---- nested likelihood-ratio tests inside the generalized gamma ----
 gg <- M$gengamma; lr <- function(a, b, df = 1) { s <- 2 * (a$loglik - b$loglik); c(stat = s, p = 1 - pchisq(s, df)) }
-P$gg <- list(Q = gg$Q, Q_se = gg$se["Q"], sigma = gg$sigma, Q_ci = gg$Q + c(-1.96, 1.96) * gg$se["Q"],
+P$gg <- list(Q = unname(gg$Q), Q_se = unname(gg$se[length(gg$se)]), sigma = unname(gg$sigma), Q_ci = unname(gg$Q + c(-1.96, 1.96) * gg$se[length(gg$se)]), loglik = gg$loglik, loglik_gamma = M$gamma$loglik,
   vs_weibull = lr(gg, M$gg_weibull), vs_lognormal = lr(gg, M$gg_lognormal), vs_gamma = lr(gg, M$gamma))
 
 # ---- explained variation R2_P: V_P / (V_P + sigma^2 var(eps)) ----

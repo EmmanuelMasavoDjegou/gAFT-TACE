@@ -1,0 +1,70 @@
+{
+ "imputation_reproducible": {
+  "dev_max_abs_diff": 0,
+  "val_max_abs_diff": 0
+ },
+ "missing_by_cohort": {
+  "dev": {
+   "daa": 1,
+   "dm": 13,
+   "htn": 18,
+   "smoking": 14,
+   "plt": 119,
+   "hgb": 128
+  },
+  "val": {
+   "daa": 2,
+   "dm": 0,
+   "htn": 0,
+   "smoking": 0,
+   "plt": 18,
+   "hgb": 35
+  }
+ },
+ "complete_case": {
+  "n_dev": 477,
+  "deaths_dev": 419,
+  "n_val": 350,
+  "deaths_val": 239,
+  "tr_main": {
+   "afp_fp1": 0.997629,
+   "afp_fp2": 0.86035,
+   "alb": 1.150523,
+   "lbili": 0.837275,
+   "lcr": 1.204685,
+   "hgb": 1.043405,
+   "size": 0.927546,
+   "smoking": 0.822424,
+   "multi": 0.850819,
+   "varices": 1.296104,
+   "dm": 0.900356
+  },
+  "tr_cc": {
+   "afp_fp1": 0.997537,
+   "afp_fp2": 0.862568,
+   "alb": 1.150704,
+   "lbili": 0.797762,
+   "lcr": 1.188823,
+   "hgb": 1.051711,
+   "size": 0.93371,
+   "smoking": 0.775576,
+   "multi": 0.870484,
+   "varices": 1.244138,
+   "dm": 0.913611
+  },
+  "max_abs_log_tr_diff": 0.05865,
+  "sigma_cc": 0.667856,
+  "perf_cc_model": {
+   "C": 0.659793,
+   "IBS": 0.166518,
+   "OE24": 1.311253,
+   "slope24": 1.051342
+  },
+  "perf_main_model_on_cc_val": {
+   "C": 0.660417,
+   "IBS": 0.162181,
+   "OE24": 1.179234,
+   "slope24": 1.07076
+  }
+ }
+}
