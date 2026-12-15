@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying article."
+title: "gAFT-TACE: code for 'Proportional Hazards Do Not Hold for Survival after Transarterial Chemoembolization: A Gamma Accelerated Failure Time Model Compared with mHAP-III'"
+authors:
+  - family-names: Djegou
+    given-names: Emmanuel
+    email: emmanueldjegou5@gmail.com
+  - family-names: Shiha
+    given-names: Ahmed
+    email: Ahmedgshiha@gmail.com
+repository-code: "https://github.com/EmmanuelMasavoDjegou/gAFT-TACE"
+license: MIT
+version: "2.0"

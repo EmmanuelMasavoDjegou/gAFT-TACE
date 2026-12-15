@@ -1,0 +1,260 @@
+{
+ "cohort": {
+  "all": {
+   "n": 1006,
+   "deaths": 818,
+   "censored_pct": 18.687873
+  },
+  "dev": {
+   "n": 621,
+   "deaths": 552,
+   "censored_pct": 11.111111
+  },
+  "val": {
+   "n": 385,
+   "deaths": 266,
+   "censored_pct": 30.909091
+  }
+ },
+ "missing": {
+  "age": 0,
+  "lafp": 0,
+  "alb": 0,
+  "lbili": 0,
+  "inr": 0,
+  "lcr": 0,
+  "plt": 137,
+  "hgb": 163,
+  "size": 0,
+  "male": 0,
+  "daa": 3,
+  "dm": 13,
+  "htn": 18,
+  "smoking": 14,
+  "ps1": 0,
+  "childB": 0,
+  "multi": 0,
+  "varices": 0,
+  "ascites": 0
+ },
+ "followup_median": {
+  "dev": 85.453799,
+  "val": 42.414784
+ },
+ "km": {
+  "dev": [
+   31.277207,
+   28.090349,
+   33.577002,
+   0.848233,
+   0.61615,
+   0.423807
+  ],
+  "val": [
+   27.498973,
+   23.917864,
+   29.897331,
+   0.814737,
+   0.547487,
+   0.357684
+  ]
+ },
+ "percentiles_dev": {
+  "q": [
+   17.149897,
+   31.277207,
+   56.377823
+  ],
+  "siqr": 19.613963
+ },
+ "sessions": {
+  "n_known": 1006,
+  "mean": 2.030815,
+  "median": 2,
+  "pct_one": 41.550696,
+  "pct_ge3": 26.143141,
+  "max": 8
+ },
+ "lifetable_hazard_dev": [
+  0.00487,
+  0.009405,
+  0.017878,
+  0.022692,
+  0.019627,
+  0.02451,
+  0.02968,
+  0.032663,
+  0.034307,
+  0.022222,
+  0.037528,
+  0.030581,
+  0.032323,
+  0.023547,
+  0.025457,
+  0.018852
+ ],
+ "dist_plot_R2": [
+  0.992486,
+  0.98514,
+  0.971049
+ ],
+ "weibull_plot_slope": 1.488272,
+ "univariable": {
+  "male": {
+   "type": "binary",
+   "n1": 485,
+   "med0": 30.587269,
+   "med1": 31.572895,
+   "p_logrank": 0.406299,
+   "p_petopeto": 0.604143,
+   "crossing": true
+  },
+  "daa": {
+   "type": "binary",
+   "n1": 313,
+   "med0": 29.897331,
+   "med1": 33.577002,
+   "p_logrank": 0.004544,
+   "p_petopeto": 0.088636,
+   "crossing": true
+  },
+  "dm": {
+   "type": "binary",
+   "n1": 128,
+   "med0": 31.37577,
+   "med1": 31.293634,
+   "p_logrank": 0.243573,
+   "p_petopeto": 0.677428,
+   "crossing": true
+  },
+  "htn": {
+   "type": "binary",
+   "n1": 206,
+   "med0": 32.065708,
+   "med1": 30.094456,
+   "p_logrank": 0.659549,
+   "p_petopeto": 0.619102,
+   "crossing": true
+  },
+  "smoking": {
+   "type": "binary",
+   "n1": 131,
+   "med0": 32.328542,
+   "med1": 28.090349,
+   "p_logrank": 0.010002,
+   "p_petopeto": 0.040822,
+   "crossing": true
+  },
+  "ps1": {
+   "type": "binary",
+   "n1": 510,
+   "med0": 32.427105,
+   "med1": 30.850103,
+   "p_logrank": 0.79196,
+   "p_petopeto": 0.690464,
+   "crossing": true
+  },
+  "childB": {
+   "type": "binary",
+   "n1": 66,
+   "med0": 31.572895,
+   "med1": 27.909651,
+   "p_logrank": 0.336341,
+   "p_petopeto": 0.289048,
+   "crossing": true
+  },
+  "multi": {
+   "type": "binary",
+   "n1": 268,
+   "med0": 32.788501,
+   "med1": 28.550308,
+   "p_logrank": 0.063632,
+   "p_petopeto": 0.050932,
+   "crossing": false
+  },
+  "varices": {
+   "type": "binary",
+   "n1": 174,
+   "med0": 28.221766,
+   "med1": 40.804928,
+   "p_logrank": 0.000523,
+   "p_petopeto": 3.3e-05,
+   "crossing": false
+  },
+  "ascites": {
+   "type": "binary",
+   "n1": 29,
+   "med0": 31.572895,
+   "med1": 22.702259,
+   "p_logrank": 0.026019,
+   "p_petopeto": 0.040124,
+   "crossing": true
+  },
+  "age": {
+   "type": "quartiles",
+   "p_logrank": 0.086704,
+   "p_trend": 0.52095,
+   "trend_stat": 0.412012
+  },
+  "afp": {
+   "type": "quartiles",
+   "p_logrank": 1.035306e-08,
+   "p_trend": 6.392942e-09,
+   "trend_stat": 33.711265
+  },
+  "alb": {
+   "type": "quartiles",
+   "p_logrank": 0.000866,
+   "p_trend": 0.0001,
+   "trend_stat": 15.144026
+  },
+  "bili": {
+   "type": "quartiles",
+   "p_logrank": 0.009225,
+   "p_trend": 0.007713,
+   "trend_stat": 7.099015
+  },
+  "inr": {
+   "type": "quartiles",
+   "p_logrank": 0.066004,
+   "p_trend": 0.141158,
+   "trend_stat": 2.165285
+  },
+  "cr": {
+   "type": "quartiles",
+   "p_logrank": 0.234511,
+   "p_trend": 0.046889,
+   "trend_stat": 3.949355
+  },
+  "plt": {
+   "type": "quartiles",
+   "p_logrank": 0.077737,
+   "p_trend": 0.114579,
+   "trend_stat": 2.489895
+  },
+  "hgb": {
+   "type": "quartiles",
+   "p_logrank": 0.167671,
+   "p_trend": 0.026633,
+   "trend_stat": 4.914443
+  },
+  "size": {
+   "type": "quartiles",
+   "p_logrank": 5.4e-05,
+   "p_trend": 5.620833e-06,
+   "trend_stat": 20.613163
+  }
+ },
+ "censoring": {
+  "n": 69,
+  "median_time": 65.314168,
+  "years": {
+   "2014": 2,
+   "2015": 1,
+   "2016": 5,
+   "2018": 10,
+   "2019": 19,
+   "2020": 32
+  }
+ }
+}

@@ -1,79 +1,156 @@
-# pAFT-TACE
+<p align="center">
+  <img src="images/banner.png" alt="gAFT-TACE: survival after transarterial chemoembolization; proportional hazards fail and a gamma accelerated failure time model fits best" width="100%">
+</p>
 
-**pAFT-TACE**: parametric accelerated failure time model for transarterial chemoembolization.
+## gAFT-TACE: Survival after Transarterial Chemoembolization
 
-Code for **"An Accelerated Failure Time Model as an Alternative to mHAP-III for Predicting Overall Survival in Patients with Hepatocellular Carcinoma Undergoing Transarterial Chemoembolization"** (Djegou & Shiha).
-Repository: https://github.com/emmanueldjegou/pAFT-TACE · License: MIT · Cite: `CITATION.cff`
+Code for the paper **"Proportional Hazards Do Not Hold for Survival after Transarterial
+Chemoembolization: A Gamma Accelerated Failure Time Model Compared with mHAP-III"**
+(Djegou & Shiha).
+Repository: <https://github.com/EmmanuelMasavoDjegou/gAFT-TACE> · License: MIT · Cite: `CITATION.cff`
 
-All results, tables and figures in the manuscript are produced by the scripts below. Patient data are not included.
+**gAFT-TACE** is the final model: a **g**amma **a**ccelerated **f**ailure **t**ime model for patients treated with **TACE**.
 
-## Setup
-* Put the center's workbook in `data/hcc_workbook.xlsx` (sheet layout as in the original `updated_HCC_sheet_copy.xlsx`).
-* R >= 4.3 with: survival, rms, mice, riskRegression, prodlim, brms + rstan (and a C++ toolchain), jsonlite, readxl.
-* Python >= 3.10 with: numpy, pandas, scipy, torch, xgboost, scikit-survival.
-* Run everything from this folder: `bash run_all.sh` (about 20 minutes on 2 cores).
+The study models **overall survival from the first TACE session** in patients with
+hepatocellular carcinoma (HCC). It asks five questions:
 
-## Pipeline
-| Step | Script | What it does |
+- **RQ1. Predictors.** Which baseline factors independently predict survival? Do age, bilirubin and INR add information?
+- **RQ2. Assumptions.** Do the proportional-hazards and linearity assumptions of the Cox model hold?
+- **RQ3. Model structure.** Which structure fits best: proportional hazards (PH), accelerated failure time (AFT), proportional odds (PO), or flexible splines?
+- **RQ4. Performance against mHAP-III.** How does the model compare on discrimination, overall accuracy, calibration, reclassification and clinical utility, not only the c-index?
+- **RQ5. Transportability over time.** How does a model built on earlier patients perform in later ones?
+
+> **Patient data are not included.** The data come from a single Egyptian TACE center and
+> cannot be shared publicly. To run, the scripts need the center's workbook (`data/hcc_workbook.xlsx`).
+> The JSON files in `results/main/` contain aggregate results only.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `R/30_data_eda.R` | Sets the time origin at the first TACE, splits development and validation cohorts, imputes missing values, and runs the exploratory analysis |
+| `R/31_cox_model.R` | Cox model: variable selection, functional form, interactions, residuals, influence, proportional-hazards tests |
+| `R/32_parametric_flexible.R` | Parametric and flexible parametric models; one full-likelihood AIC/BIC table |
+| `R/33_parametric_checks.R` | Residual and influence diagnostics for the parametric finalists; fits the final model (gAFT-TACE) |
+| `R/34_temporal_validation.R` | Temporal validation against mHAP-III |
+| `R/35_figures.R` | Group plots (PH / AFT / PO checks) and the AFP functional-form figure |
+| `R/36_table1.R` | Baseline characteristics by cohort |
+| `R/utils_models.R` | Model fitters (Gompertz, gamma, generalized gamma, Royston–Parmar, piecewise exponential), fractional polynomials, influence measures |
+| `R/utils_selection.R` | Data reading, imputation, generalized gamma functions |
+| `R/utils_metrics.R` | Brier score, c-index, observed/expected ratio, calibration slope, net benefit |
+| `run_all.sh` | Runs scripts 30–36 in order |
+| `images/banner.png` | Header image for this README (figures from the paper) |
+
+## How to run
+
+1. Place the center's workbook in `data/hcc_workbook.xlsx` (not distributed).
+2. Open a terminal in this folder, or set it as the working directory in RStudio.
+3. Run all scripts at once (about 10 minutes on 2 cores):
+
+```bash
+bash run_all.sh
+```
+
+or, from R, one script at a time:
+
+```r
+source("R/30_data_eda.R")  # then 31, 32, 33, 34, 35, 36 in that order
+```
+
+**Requirements:** R 4.3 or later.
+Packages: `survival`, `mice`, `readxl`, `glmnet`, `numDeriv`, `riskRegression`, `jsonlite`.
+Tested with R 4.3.3.
+
+## What the scripts do
+
+| Step | Content |
+|---|---|
+| 1 | **Time origin = first TACE.** Development cohort: first TACE 2014–2020 (621 patients, 552 deaths). Validation cohort: 2021–2023 (385 patients, 266 deaths). Missing values are imputed by chained equations; each validation patient is imputed separately, from development rows only |
+| 2 | Exploratory analysis: Kaplan–Meier survival, life-table hazard, log-rank, Peto–Peto and trend tests, and straight-line plots checking the Weibull, log-logistic and lognormal distributions |
+| 3 | **Cox model:** four-step likelihood-ratio selection at the 15% level (Breslow ties); lasso cross-check; test for non-linearity by grouping into fifths, then fractional polynomials; interaction screen |
+| 4 | **Cox checking:** Cox–Snell, martingale, deviance and Schoenfeld residuals; delta-betas and likelihood displacement; Grambsch–Therneau and `X·log t` tests of proportional hazards |
+| 5 | **Parametric models:** exponential, Weibull, Gompertz, log-logistic, lognormal, gamma and generalized gamma; likelihood-ratio tests within the generalized gamma family |
+| 6 | **Flexible models:** Royston–Parmar PH and PO splines (0–5 knots) and piecewise exponential models, all fitted on one full likelihood so that AIC and BIC are comparable across models |
+| 7 | **Parametric checking:** standardized, Cox–Snell, deviance and score residuals; influence measures (delta-betas, likelihood displacement, F and C statistics) with refits; observed vs fitted survival in risk fifths; Weibull common-shape tests |
+| 8 | **Validation against mHAP-III:** c-index, Uno's c, time-dependent AUC, Brier score and integrated Brier score (IBS), observed/expected (O/E) ratio, calibration slope, Royston's D, net reclassification, decision curves |
+
+## Main results
+
+**Model choice (development cohort).** All models use the same eleven predictor terms.
+
+| Model | ΔAIC | ΔBIC |
 |---|---|---|
-| 1 | `R/01_prepare_data.R` | outcome from first TACE, imputation, predictor sets, correlation clusters, development-CV folds |
-| 2 | `R/02_fit_models.R` | references (mHAP-III, Cox), parametric AFT (5 distributions, splines, heteroscedastic), semiparametric AFT (Buckley-James, Gehan) |
-| 3 | `R/03_fit_bayesian.R` | Bayesian AFT models (brms/Stan): lognormal with weakly informative priors, lognormal and Weibull with horseshoe priors |
-| 4 | `python/04_fit_ml_deep.py` | XGBoost AFT, random survival forest, deep lognormal AFT, deep Gehan AFT |
-| 5 | `R/05_benchmark.R`, `R/05b_forest_plot.R` | Stage 1: selection by development CV, one-shot temporal validation of all 62 models |
-| 6 | `R/06_aft_tace_model.R` | Stage 2: pAFT-TACE model - distribution choice, diagnostics, time ratios, validation vs mHAP-III, nomogram, points chart, frozen model |
-| 7 | `R/07_prospective_precision.R` | Stage 3a: expected precision and power of the 100-patient prospective study; writes a synthetic MOCK cohort |
-| 8 | `R/08_prospective_validation.R` | Stage 3b: prespecified validation of the frozen model in the prospective cohort (dry run on MOCK data) |
-| 10 | `R/10_campani_benchmark.R` | head-to-head with Campani et al. 2021: replication of their LRT/AIC benchmark, calibration of published mHAP-III, their proposed additions, rolling internal-external validation |
-| 9 | `R/09_paper_tables.R` | LaTeX tables for the manuscript (run after step 10) |
-| 11 | `R/11_paper_figures.R` | manuscript figures 2-6 |
-| 13 | `R/13_residual_diagnostics.R` | Schoenfeld, Cox-Snell, martingale and deviance residuals; figures 3 and 4 |
-| 14 | `R/14_audit.R` | audit analyses for the revision: development-only evidence for varices and ascites, imputation counts, development vs final points chart, varices profile and time-split hazard ratios, Uno C |
-| 15 | `R/15_clinical_tools.R` | clinical tools from the development model (the validated model): points chart, points-to-survival table, risk groups with 95% CI, nomogram oriented so that more points mean shorter survival |
-| 16 | `R/16_leakage_free_validation.R` | **primary analysis of the revised paper**: the model-building procedure in `R/utils_selection.R` (imputation, distribution choice by AIC, bidirectional stepwise AIC with the five mHAP-III predictors kept) applied to development data only; frozen model validated in 2021-2023 against mHAP-III; sensitivity with BIC and with lognormal imposed; the earlier exploratory 7-predictor model evaluated alongside |
-| 17 | `R/17_nested_cv_rolling.R` | the whole procedure repeated in 10 cross-validation folds (all-patient comparison) and in each rolling window; bootstrap of the whole rolling analysis to reflect overlapping training sets |
-| 18 | `R/18_imputation_varices_audit.R` | pALBI under complete-case and outcome-free multiple imputation; varices source coding, correlates, adjusted/stratified/period time ratios, model with and without varices |
-| 19 | `R/19_primary_model_outputs.R` | residual diagnostics, descriptive refit to all patients, model equation and nomogram of the development-only model, validation figure, ITA.LI.CA additions |
-| 20 | `R/20_paper_tables_v3.R` | LaTeX table bodies for the revised manuscript |
-| 12 | `R/12_cohort_figure.R` | manuscript figure 1: cohort overview (calendar years, case mix, survival by cohort, AFP, correlations, missing values) |
+| **Gamma AFT (gAFT-TACE)** | **0.0** | **0.0** |
+| Generalized gamma AFT | 2.0 | 6.3 |
+| Royston–Parmar PO, 3 knots | 4.0 | 16.9 |
+| Royston–Parmar PH, 1 knot | 5.9 | 10.2 |
+| Weibull (PH and AFT) | 8.0 | 8.0 |
+| Log-logistic | 16.6 | 16.6 |
+| Piecewise exponential, 6 intervals | 29.3 | 46.6 |
+| Lognormal | 40.2 | 40.2 |
 
-`R/utils_metrics.R` holds the performance measures (IPCW Brier score, integrated Brier score, C-index, O/E, calibration slope, net benefit).
+**Temporal validation (385 patients treated in 2021–2023).**
 
-## Using the model
-* `frozen_model/AFT-TACE_frozen_model.json` - coefficients, scale, units, development ranges (model v1.0).
-* `frozen_model/AFT-TACE_points_chart.csv` and `AFT-TACE_points_to_survival.csv` - integer points chart.
-* `results/figures/nomogram.pdf` - nomogram of the final model (more points = longer survival; superseded in the paper).
-* `results/aft_tace/points_chart_development.csv`, `points_survival_development.csv` and `results/figures/fig_nomogram_dev.pdf` - the clinical tools shown in the revised paper. They come from the development model, which is the model whose performance was validated; the frozen chart above comes from the model refitted to all patients and differs in five cells (see `results/tables/audit.json`).
+| Model | c-index | AUC, 24 mo | IBS | O/E, 24 mo | Calibration slope, 24 mo |
+|---|---|---|---|---|---|
+| **gAFT-TACE (gamma AFT)** | 0.663 | 0.730 | 0.165 | 1.22 | **1.05** |
+| mHAP-III (development baseline) | 0.671 | 0.740 | 0.167 | 1.21 | 1.44 |
+| Cox, same predictors | 0.660 | 0.726 | 0.165 | 1.19 | 1.11 |
+| Royston–Parmar PO, 3 knots | 0.667 | 0.733 | 0.163 | 1.21 | 0.97 |
 
-Predicted survival t months after the first TACE:
-`mu = intercept + b1*log(AFP) + b2*albumin + b3*log(bilirubin) + b4*size + b5*multiple + b6*varices + b7*ascites`,
-`S(t) = 1 - Phi((log(t) - mu) / scale)`, median survival `exp(mu)`.
+- **Predictors (RQ1):** ten were retained: log AFP (as a fractional polynomial), albumin, log bilirubin,
+  log creatinine, hemoglobin, tumor size, multiple tumors, varices, smoking and diabetes.
+  - **Age and INR were not retained** (P = 0.66 and 0.21 given the selected model).
+  - **Bilirubin was retained** (P = 0.017).
+  - All five mHAP-III inputs were selected.
+- **Assumptions (RQ2):** proportional hazards were rejected (global P = 0.008). The effects of AFP,
+  tumor size and varices weaken over time. Only AFP has a non-linear effect.
+- **Structure (RQ3):** the generalized gamma family includes the Weibull, lognormal and gamma as special cases. Its shape parameter was Q = 0.67 (95% CI 0.45–0.89). Within that family:
+  - the Weibull form is rejected (P = 0.004);
+  - the lognormal form is rejected (P < 0.001);
+  - the gamma form is not (P = 0.83).
+- **Against mHAP-III (RQ4):** discrimination is similar (difference in c −0.008, 95% CI −0.029 to 0.015),
+  and so is overall accuracy. gAFT-TACE is better calibrated in spread (slopes 0.96–1.05 vs 1.21–1.55).
+- **Over time (RQ5):** both models under-predict mortality in later patients, whose median survival was 27.5 months, against
+  31.3 months in the development cohort. The baseline needs recalibration before clinical use.
+- **TACE sessions:** mean 2.03 per patient; 41.6% had a single session.
 
-## Prospective validation
-Fill `prospective/TEMPLATE_prospective_cohort.csv` and run
-`Rscript R/08_prospective_validation.R prospective/<file>.csv results/prospective`. See `prospective/PROTOCOL.md`.
-The file `prospective/MOCK_prospective_cohort.csv` is synthetic and only tests the pipeline.
+## Notes
 
-## Checks
-`python3 checks/check_manuscript_numbers.py` re-reads the result files and confirms every number quoted in the
-manuscript text (77 checks).
+- **One likelihood for all models.** AIC values from different R functions are comparable only if they use
+  the same likelihood, either with or without the constant −Σδ log t. All parametric and spline models
+  here are fitted on the full likelihood, with time in months. The Cox partial likelihood is never put in the same AIC table.
+- **Order of investigation is not the final structure.** Fitting a Cox model first is a way to
+  learn about the data, not a commitment to proportional hazards.
+- **Time ratios.** gAFT-TACE coefficients are time ratios. For example, each extra centimeter of tumor shortens
+  predicted survival time by about 7% (time ratio 0.927).
+- **No leakage.** Every modeling choice uses the development cohort only. Each validation patient is imputed
+  separately, from development rows only, so neither validation outcomes nor other validation patients
+  affect any prediction.
+- **Never share** the patient-level files the scripts write (`data/_imputed_main.rds`, `results/main/*.rds`).
 
-## Not included
-Patient-level data and anything derived from it at patient level (`data/`, `results/preds/`, fitted Bayesian model
-objects) are excluded for confidentiality; `run_all.sh` regenerates them from the workbook.
+## References
 
-## Revision note (development-only model)
+- Cappelli, A. et al. (2016). Refining prognosis after trans-arterial chemo-embolization for
+  hepatocellular carcinoma. *Liver International*, 36(5), 729–736.
+- Campani, C. et al. (2021). Time-varying mHAP-III is the most accurate predictor of survival in patients
+  with hepatocellular carcinoma undergoing transarterial chemoembolization. *Liver Cancer*, 10(2), 126–136.
+- Royston, P. & Parmar, M. K. B. (2002). Flexible parametric proportional-hazards and proportional-odds
+  models for censored survival data, with application to prognostic modelling and estimation of treatment
+  effects. *Statistics in Medicine*, 21(15), 2175–2197.
+- Royston, P. & Altman, D. G. (1994). Regression using fractional polynomials of continuous covariates:
+  parsimonious parametric modelling. *Applied Statistics*, 43(3), 429–467.
+- Prentice, R. L. (1974). A log gamma model and its maximum likelihood estimation. *Biometrika*, 61(3), 539–544.
+- Grambsch, P. M. & Therneau, T. M. (1994). Proportional hazards tests and diagnostics based on
+  weighted residuals. *Biometrika*, 81(3), 515–526.
+- Uno, H., Cai, T., Pencina, M. J., D'Agostino, R. B. & Wei, L. J. (2011). On the C-statistics for evaluating
+  overall adequacy of risk prediction procedures with censored survival data. *Statistics in Medicine*, 30(10), 1105–1117.
+- Pencina, M. J., D'Agostino, R. B. & Steyerberg, E. W. (2011). Extensions of net reclassification improvement
+  calculations to measure usefulness of new biomarkers. *Statistics in Medicine*, 30(1), 11–21.
 
-The model reported in the revised manuscript as pAFT-TACE is the one built by `R/utils_selection.R` on development data only (generalized gamma; the five mHAP-III predictors plus varices, smoking, hemoglobin, hypertension and log creatinine). The earlier 7-predictor lognormal model (`frozen_model/AFT-TACE_*`, scripts 06 and 15) was chosen while validation performance was being examined; it is kept for transparency and is labelled exploratory in the paper. Scripts 16-20 write to `results/leakfree/`; `leakfree_fit.rds` there contains patient-level data and is not distributed.
+## Authors
 
-## Revision 4
+Emmanuel Djegou, Ph.D., Department of Mathematics & Statistics, Missouri S&T (emdwmt@mst.edu)
+Ahmed Shiha (Ahmedgshiha@gmail.com)
 
-* Test patients are imputed one at a time from the training data (`impute_test` in `R/utils_selection.R`); the earlier batch version (`impute_test_batch`) let imputations depend on other test patients. Script 23 contains the leakage test.
-* Scripts 21-24 add bootstrap selection stability and optimism, verification of the generalized gamma model (with an independent `lifelines` refit in `checks/verify_gengamma.py`), missing-data sensitivity analyses, sample-size criteria and plausibility checks.
-* `R/17_nested_cv_rolling.R` with `SKIP_BOOT=1` reuses the saved dependence-aware rolling bootstrap, which used batch test imputation.
-
-## Revision 5
-
-* `R/25_extended_verification_metrics.R`: verification of every quantity derived from the frozen model (linear predictor, survival, CDF, hazard, median, time-ratio table, nomogram) and additional metrics (time-dependent AUC, 24-month calibration, bootstrap CIs for O/E and calibration slopes, IPCW weights).
-* Software used for the reported results: R 4.3.3 (survival 3.5.8, mice 3.16.0, riskRegression 2023.12.21, readxl, jsonlite); Python 3 with lifelines 0.30.3, numpy 2.5.3, pandas 2.3.3, scipy 1.18.1. Seeds are fixed in each script.
-* Patient-level data (`data/`) are not distributed. Without them the scripts cannot be run; the aggregated outputs in `results/` and the number check document what was computed.
+License: MIT · Cite: `CITATION.cff`
