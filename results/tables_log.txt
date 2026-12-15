@@ -1,1 +1,0 @@
-tables written to ../latex/tables 
