@@ -2,7 +2,7 @@
  "B": 200,
  "n_ok": 200,
  "errors": {},
- "minutes": 10.553085,
+ "minutes": 8.232832,
  "original": {
   "SEL": [
    "lafp",
@@ -19,35 +19,35 @@
   "family": "gamma",
   "nonlinear": "afp",
   "apparent": {
-   "C": 0.647768,
-   "IBS": 0.157034,
-   "slope": 0.990216
+   "C": 0.647485,
+   "IBS": 0.157045,
+   "slope": 0.981465
   }
  },
  "optimism": {
-  "C": 0.022176,
-  "IBS": -0.006989,
-  "slope": 0.17327
+  "C": 0.022225,
+  "IBS": -0.007018,
+  "slope": 0.17236
  },
  "optimism_sd": {
-  "C": 0.013428,
-  "IBS": 0.005852,
-  "slope": 0.120529
+  "C": 0.013447,
+  "IBS": 0.005818,
+  "slope": 0.119121
  },
  "corrected": {
-  "C": 0.625592,
-  "IBS": 0.164024,
-  "slope": 0.816946
+  "C": 0.62526,
+  "IBS": 0.164063,
+  "slope": 0.809105
  },
  "mean_apparent_boot": {
-  "C": 0.664527,
-  "IBS": 0.151968,
-  "slope": 1.004177
+  "C": 0.664837,
+  "IBS": 0.151831,
+  "slope": 1.003608
  },
  "mean_test": {
-  "C": 0.642351,
-  "IBS": 0.158957,
-  "slope": 0.830908
+  "C": 0.642612,
+  "IBS": 0.158849,
+  "slope": 0.831247
  },
  "inclusion": {
   "age": 0.17,
@@ -75,11 +75,10 @@
  "most_common_freq": 0.01,
  "original_set_freq": 0,
  "family_freq": {
-  "gamma": 0.52,
-  "gengamma": 0.045,
-  "loglogistic": 0.065,
-  "lognormal": 0.005,
-  "weibull": 0.365
+  "gamma": 0.73,
+  "gengamma": 0.055,
+  "loglogistic": 0.035,
+  "weibull": 0.18
  },
  "afp_form_freq": {
   "FP1 0.5": 0.01,

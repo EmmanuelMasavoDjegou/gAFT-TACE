@@ -81,7 +81,7 @@ V$nri24_ci <- apply(bn, 2, quantile, c(.025, .975), na.rm = TRUE)
 V$nri12 <- nri(1 - S$gamma[, 12], 1 - S$mhap[, 12], val, 12)
 
 # ---- decision curves at 12 and 24 months ----
-pts <- seq
+pts <- seq(0.1, 0.8, 0.05)
 V$dca <- lapply(c(12, 24), function(t) data.frame(pt = pts, all = sapply(pts, function(p) net_benefit(rep(1, nrow(val)), val, p, t)),
   gamma = sapply(pts, function(p) net_benefit(1 - S$gamma[, t], val, p, t)), cox = sapply(pts, function(p) net_benefit(1 - S$cox[, t], val, p, t)),
   mhap = sapply(pts, function(p) net_benefit(1 - S$mhap[, t], val, p, t))))
@@ -97,7 +97,7 @@ pdf("results/main/fig/validation.pdf", width = 10, height = 3.4); par(mfrow = c(
 cg <- V$cal5$gamma24; cm <- V$cal5$mhap24; plot(NA, xlim = c(0, 1), ylim = c(0, 1), xlab = "Predicted 24-month mortality", ylab = "Observed (Kaplan-Meier)")
 abline(0, 1, lty = 3); points(cg[, "pred"], cg[, "obs"], pch = 16, col = "#1f4e79", type = "b"); points(cm[, "pred"], cm[, "obs"], pch = 17, col = "#c0504d", type = "b")
 legend("topleft", c("Gamma AFT", "mHAP-III"), col = c("#1f4e79", "#c0504d"), pch = c(16, 17), bty = "n"); title("(a) Calibration, fifths, 24 months", adj = 0, cex.main = 1)
-au <- V$auc; plot(NA, xlim = c(10, 38), ylim = c, xlab = "Months", ylab = "Time-dependent AUC", xaxt = "n"); axis(1, TT)
+au <- V$auc; plot(NA, xlim = c(10, 38), ylim = c(0.55, 0.85), xlab = "Months", ylab = "Time-dependent AUC", xaxt = "n"); axis(1, TT)
 for (m in c("mhap", "gamma", "cox")) { a <- au[au$model == m, ]; col <- c(mhap = "#c0504d", gamma = "#1f4e79", cox = "#4f8a3c")[m]; off <- c(mhap = -.6, gamma = 0, cox = .6)[m]
   points(a$times + off, a$AUC, pch = 16, col = col); arrows(a$times + off, a$lower, a$times + off, a$upper, angle = 90, code = 3, length = .03, col = col) }
 legend("bottomleft", c("mHAP-III", "Gamma AFT", "Cox"), col = c("#c0504d", "#1f4e79", "#4f8a3c"), pch = 16, bty = "n"); title("(b) Discrimination", adj = 0, cex.main = 1)

@@ -36,7 +36,9 @@ hepatocellular carcinoma (HCC). It asks five questions:
 | `R/36_table1.R` | Baseline characteristics by cohort |
 | `R/37_bootstrap_internal_validation.R` | Bootstrap of the whole development procedure: optimism and selection stability |
 | `R/38_sensitivity.R` | Reproducibility of the imputation and complete-case sensitivity analysis |
-| `R/utils_models.R` | Model fitters (Gompertz, gamma, generalized gamma, Royston–Parmar, piecewise exponential), fractional polynomials, influence measures |
+| `R/39_descriptive_figures.R` | Descriptive figures: cohort by calendar year, case mix, TACE sessions, AFP distribution, correlations, missing values and Kaplan–Meier curves by predictor quartile |
+| `R/utils_flexsurv.R` | Parametric fitters: gamma, generalized gamma, Weibull, lognormal and Gompertz with `flexsurvreg`; Royston–Parmar with `flexsurvspline`; piecewise exponential as a Poisson GLM |
+| `R/utils_models.R` | Fractional polynomials, `survreg` wrappers, influence measures |
 | `R/utils_data.R` | Data reading, imputation, generalized gamma density and survival functions |
 | `R/utils_metrics.R` | Brier score, c-index, observed/expected ratio, calibration slope, net benefit |
 | `checks/export_design.R`, `checks/verify_gamma_gg.py` | Independent Python refit of the gamma, generalized gamma, Weibull and lognormal models |
@@ -59,7 +61,7 @@ or, from R, one script at a time, in the order used by `run_all.sh`:
 source("R/30_data_eda.R")  # then 31, 32, 33, 35, 34, 36, 37, 38
 ```
 
-**Requirements:** R 4.3.3 with `survival` 3.5-8, `mice` 3.16.0, `readxl` 1.4.3, `glmnet` 4.1-8, `numDeriv` 2016.8-1.1,
+**Requirements:** R 4.3.3 with `flexsurv` 2.4.0, `survival` 3.5-8, `mice` 3.16.0, `readxl` 1.4.3, `glmnet` 4.1-8, `numDeriv` 2016.8-1.1,
 `riskRegression` 2023.12.21, `jsonlite` 1.8.8. Python 3 with `numpy`, `pandas`, `scipy` 1.18.1 and `lifelines` 0.30.3
 (for the independent check only). The full session information is in `results/main/session_info.txt`.
 
@@ -71,8 +73,8 @@ source("R/30_data_eda.R")  # then 31, 32, 33, 35, 34, 36, 37, 38
 | 2 | Exploratory analysis: Kaplan–Meier survival, life-table hazard, log-rank, Peto–Peto and trend tests, and plots checking the Weibull, log-logistic and lognormal distributions |
 | 3 | **Cox model:** four-step likelihood-ratio selection at the 15% level (Breslow ties); lasso cross-check; non-linearity test by grouping into fifths, then fractional polynomials; interaction screen |
 | 4 | **Cox checking:** Cox–Snell, martingale, deviance and Schoenfeld residuals; delta-betas and likelihood displacement; Grambsch–Therneau and `X·log t` tests of proportional hazards |
-| 5 | **Parametric models:** exponential, Weibull, Gompertz, log-logistic, lognormal, gamma and generalized gamma; likelihood-ratio tests within the generalized gamma family |
-| 6 | **Flexible models:** Royston–Parmar PH and PO splines (0–5 knots) and piecewise exponential models, all on one full likelihood so AIC and BIC (BIC penalty: log of the number of patients) are comparable |
+| 5 | **Parametric models:** exponential, Weibull, log-logistic and lognormal (`survival`); Gompertz, gamma and generalized gamma (`flexsurv`); likelihood-ratio tests within the generalized gamma family |
+| 6 | **Flexible models:** Royston–Parmar PH and PO splines with `flexsurvspline` (0–5 knots) and piecewise exponential models (Poisson GLM), all on one full likelihood so AIC and BIC (BIC penalty: log of the number of patients) are comparable |
 | 7 | **Parametric checking:** standardized, Cox–Snell, deviance and score residuals; influence (delta-betas, likelihood displacement, F and C) with refits; observed vs fitted survival in risk fifths; Weibull common-shape tests |
 | 8 | **Validation against mHAP-III:** published predictions (12 and 36 months) as the primary comparator and a reconstructed version with a development baseline as secondary; c-index, Uno's c, time-dependent AUC, Brier score and IBS, calibration-in-the-large, calibration slope, Royston's D, net reclassification, decision curves |
 | 9 | **Internal validation:** 200 bootstrap resamples repeating predictor selection, functional form and family choice; optimism-corrected c-index, IBS and calibration slope |
@@ -115,9 +117,9 @@ source("R/30_data_eda.R")  # then 31, 32, 33, 35, 34, 36, 37, 38
   - the gamma form is not (P = 0.83).
 
   An independent Python refit reproduced the log-likelihoods to within 5×10⁻⁷.
-  In the bootstrap, the gamma family was chosen in 52% of resamples and the Weibull in 36%.
-- **Internal validation:** optimism-corrected c-index 0.626, IBS 0.164 and calibration slope 0.82.
-- **Against mHAP-III (RQ4):** discrimination is similar to the published predictions (difference in c −0.008, 95% CI −0.030 to 0.013),
+  In the bootstrap, the gamma family was chosen in 73% of resamples and the Weibull in 18%.
+- **Internal validation:** optimism-corrected c-index 0.625, IBS 0.164 and calibration slope 0.81.
+- **Against mHAP-III (RQ4):** discrimination is similar to the published predictions (difference in c −0.008, 95% CI −0.030 to 0.014),
   and Brier scores are similar. gAFT-TACE has calibration slopes near 1, whereas mHAP-III's predictions are too compressed (slopes 1.21–1.55).
 - **Over time (RQ5):** gAFT-TACE under-predicts mortality in later patients (O/E 1.25 at 12 months). The published mHAP-III predictions are closer in
   the large. Survival was shorter in the later cohort (median 27.5 vs 31.3 months), so the baseline needs recalibration before any use.
@@ -128,9 +130,11 @@ source("R/30_data_eda.R")  # then 31, 32, 33, 35, 34, 36, 37, 38
 - **One likelihood for all models.** AIC values from different R functions are comparable only if they use
   the same likelihood, either with or without the constant −Σδ log t. All parametric and spline models
   here are fitted on the full likelihood, with time in months. The Cox partial likelihood is never put in the same table.
-- **Optimization is checked.** Every custom fit uses several starts and keeps the best optimum.
-  It is then polished by Newton–Raphson steps that are accepted only if they improve the likelihood.
-  Convergence, gradient and Hessian are recorded for every fit; standard errors are reported only when the Hessian is positive definite.
+- **Established packages, checked fits.** All parametric models are fitted with `flexsurv` or `survival`. The AFP fractional-polynomial term is badly
+  scaled, so `utils_flexsurv.R` centres and scales the covariates and refits from its own solution until the likelihood stops improving.
+  It then transforms the estimates and covariance back exactly. The stored `$fit` objects therefore refer to standardized covariates;
+  use the wrappers' `$S()` and `$lp()` for predictions. Since flexsurv 2.3, `psurvspline()` ignores `offset`, so covariate effects are added
+  to the first spline coefficient. Convergence and the Hessian are recorded for every fit.
 - **Order of investigation is not the final structure.** Fitting a Cox model first is a way to
   learn about the data, not a commitment to proportional hazards. Rejecting proportional hazards does not by itself make an AFT model correct.
 - **Time ratios.** gAFT-TACE coefficients are time ratios. For example, each extra centimeter of tumor shortens
