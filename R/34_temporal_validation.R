@@ -1,4 +1,4 @@
-# 34_temporal_validation.R : temporal validation (first TACE 2021-2023) of models frozen on the development cohort, against mHAP-III.
+# 34_temporal_validation.R : temporal validation (first TACE 2021-2023) of models fixed on the development cohort, against mHAP-III.
 # No validation outcome is used for any choice; models were fixed by scripts 31-33.
 suppressMessages({library(jsonlite); library(riskRegression)}); source("R/utils_models.R"); source("R/utils_metrics.R"); set.seed(2025)
 I <- readRDS("data/_imputed_main.rds"); dev <- I$dev; val <- I$val

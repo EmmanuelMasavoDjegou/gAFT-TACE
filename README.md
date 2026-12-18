@@ -4,8 +4,7 @@
 
 ## gAFT-TACE: Survival after Transarterial Chemoembolization
 
-Code for the paper **"Development of an Accelerated Failure Time Model for Overall Survival after Transarterial
-Chemoembolization and Temporal Validation against mHAP-III"** (Djegou & Shiha).
+Code for the paper **"Development of an Accelerated Failure Time Model for Overall Survival after Transarterial Chemoembolization and Temporal Validation against mHAP-III"** (Djegou & Shiha).
 Repository: <https://github.com/EmmanuelMasavoDjegou/gAFT-TACE> · License: MIT · Cite: `CITATION.cff`
 
 **gAFT-TACE** is the final model: a **g**amma **a**ccelerated **f**ailure **t**ime model for patients treated with **TACE**.
@@ -23,6 +22,36 @@ hepatocellular carcinoma (HCC). It asks five questions:
 > cannot be shared publicly. To run, the scripts need the center's workbook (`data/hcc_workbook.xlsx`).
 > The JSON files in `results/main/` contain aggregate results only.
 
+## Key terms
+
+Plain-language definitions for readers less familiar with the statistical or the clinical vocabulary (the same definitions appear in Table 1 of the paper).
+
+**Clinical terms**
+
+- **AFP.** Alpha-fetoprotein, a blood tumor marker; higher values usually indicate more aggressive HCC.
+- **Esophageal varices.** Dilated veins in the esophagus caused by raised pressure in the portal vein (portal hypertension), a feature of advanced chronic liver disease.
+- **DAA therapy, ECOG.** Direct-acting antiviral treatment for hepatitis C; Eastern Cooperative Oncology Group performance status, a measure of daily functioning (0 = fully active).
+- **cTACE.** Conventional transarterial chemoembolization: an anticancer drug mixed with an oily contrast agent (Lipiodol) is injected into the arteries feeding the tumor, which are then blocked.
+- **LI-RADS, mRECIST.** Standard imaging criteria used to diagnose HCC (LI-RADS) and to grade its response to treatment by the viable, contrast-enhancing tumor (mRECIST).
+- **Child–Pugh, ALBI.** Grades of liver function; Child–Pugh class C (severe dysfunction) was an exclusion criterion, and the ALBI grade is based on albumin and bilirubin.
+- **BCLC stage.** Barcelona Clinic Liver Cancer staging system, which links tumor extent, liver function and performance status to treatment.
+- **mHAP-III.** A published prognostic score for patients treated with TACE, based on tumor number and size, AFP, albumin and bilirubin.
+
+**Statistical terms**
+
+- **Hazard ratio (HR).** How many times higher the instantaneous risk of death is for one patient group than another, assumed constant over follow-up (proportional hazards).
+- **Accelerated failure time (AFT) model.** A model in which each characteristic stretches or shrinks the whole survival time, rather than changing the risk of death by a constant factor.
+- **Time ratio.** The factor by which a characteristic multiplies survival time; 0.8 means 20% shorter survival time, 1.2 means 20% longer.
+- **Linear predictor (η).** The weighted sum of a patient's characteristics given by the model; in gAFT-TACE a higher value means longer expected survival.
+- **Discrimination (c-index, AUC).** How well a model ranks patients: the probability that, of two patients, the one who dies first had the worse prediction (0.5 = chance, 1 = perfect).
+- **Calibration (O/E, slope).** Agreement between predicted and observed risks. O/E is observed over expected deaths (ideal 1); the calibration slope is ideally 1, below 1 meaning predictions too extreme.
+- **Brier score, IBS.** The average squared difference between predicted probability and actual outcome (lower is better); the integrated Brier score (IBS) averages it over follow-up.
+- **Net benefit, decision curve.** Benefit of using a model to make a decision, counting true positives and penalizing false positives at a chosen risk threshold, plotted across thresholds.
+- **Net reclassification improvement.** How far a new model moves patients' predicted risks in the correct direction compared with an existing one.
+- **Bootstrap optimism.** Over-estimation of performance when a model is tested on the data used to build it, estimated by repeating the whole analysis in resamples of the data.
+- **Temporal validation.** Testing a model, unchanged, on later patients from the same center; it checks stability over time, not applicability to other centers.
+- **Residuals, influence.** Patient-level checks of how well the model fits (residuals) and of how much single patients change the results (delta-betas, likelihood displacement).
+
 ## Files
 
 | File | What it does |
@@ -37,6 +66,7 @@ hepatocellular carcinoma (HCC). It asks five questions:
 | `R/37_bootstrap_internal_validation.R` | Bootstrap of the whole development procedure: optimism and selection stability |
 | `R/38_sensitivity.R` | Reproducibility of the imputation and complete-case sensitivity analysis |
 | `R/39_descriptive_figures.R` | Descriptive figures: cohort by calendar year, case mix, TACE sessions, AFP distribution, correlations, missing values and Kaplan–Meier curves by predictor quartile |
+| `R/calculator_gAFT.R` | Stand-alone calculator (base R only): survival at any time and median survival for one patient from the published formula |
 | `R/utils_flexsurv.R` | Parametric fitters: gamma, generalized gamma, Weibull, lognormal and Gompertz with `flexsurvreg`; Royston–Parmar with `flexsurvspline`; piecewise exponential as a Poisson GLM |
 | `R/utils_models.R` | Fractional polynomials, `survreg` wrappers, influence measures |
 | `R/utils_data.R` | Data reading, imputation, generalized gamma density and survival functions |
@@ -44,6 +74,19 @@ hepatocellular carcinoma (HCC). It asks five questions:
 | `checks/export_design.R`, `checks/verify_gamma_gg.py` | Independent Python refit of the gamma, generalized gamma, Weibull and lognormal models |
 | `run_all.sh` | Runs everything in order |
 | `images/banner.png` | Header image for this README (figures from the paper) |
+
+## Using the model for one patient
+
+`R/calculator_gAFT.R` needs no data and no packages. Values come from the pre-procedural assessment before the first TACE.
+
+```r
+source("R/calculator_gAFT.R")
+gaft_predict(afp = 25, albumin = 3.5, bilirubin = 1.1, creatinine = 0.9, hemoglobin = 12.5,
+             size = 5, smoking = 0, multiple = 1, varices = 0, diabetes = 1)
+# eta = 3.454; survival 83% (1 y), 56% (2 y), 34% (3 y); median 26.7 months
+```
+
+Units: AFP ng/mL, albumin and hemoglobin g/dL, bilirubin and creatinine mg/dL, size cm, binary inputs 0/1. The calculator reproduces the fitted model to within 1e-7. See the Recommendations section of the paper before clinical use.
 
 ## How to run
 
@@ -161,6 +204,10 @@ source("R/30_data_eda.R")  # then 31, 32, 33, 35, 34, 36, 37, 38
   overall adequacy of risk prediction procedures with censored survival data. *Statistics in Medicine*, 30(10), 1105–1117.
 - Pencina, M. J., D'Agostino, R. B. & Steyerberg, E. W. (2011). Extensions of net reclassification improvement
   calculations to measure usefulness of new biomarkers. *Statistics in Medicine*, 30(1), 11–21.
+
+## Related papers
+
+- TACE failure with death as a competing event is analyzed in: Djegou E, Shiha A. *A Competing-Risks Accelerated Failure Time Model for Predicting Treatment Failure in Patients With Hepatocellular Carcinoma Following Initial Transarterial Chemoembolization* (crAFT-TACE). **[Journal, volume, pages, DOI and link to be added upon publication]**
 
 ## Authors
 

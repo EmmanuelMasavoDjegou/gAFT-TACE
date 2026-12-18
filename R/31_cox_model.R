@@ -58,9 +58,9 @@ for (b in contSel) { v <- inv[[b]]; x <- dev[[v]]; s <- fp_scale(x); others <- s
   base <- m2ll(cfit(SEL)); lin <- m2ll(fitp(1)); excl <- m2ll(cfit(others))
   best1 <- FPP[which.min(m1)]; best2 <- cmb[, which.min(m2)]
   aic <- c(excluded = excl, a_priori = base + 2, linear = lin + 2, FP1 = min(m1) + 2, FP2 = min(m2) + 4)   # AIC with q = number of coefficients
-  # rule: keep the a priori form unless a fractional polynomial reduces -2 log L significantly
+  # rule: keep the pre-specified form unless a fractional polynomial reduces -2 log L significantly
   # at the 15% level used throughout (chi-squared, 1 d.f. per extra coefficient); FP2 must also improve on the chosen order-1 form
-  # 3.8.1 detection first: five equal-size groups as a factor vs linear trend in group number (on the a priori scale);
+  # 3.8.1 detection first: five equal-size groups as a factor vs linear trend in group number (on the pre-specified scale);
   # fractional polynomials (3.8.2-3.8.3) are only considered for variables where this test shows non-linearity at the 15% level
   g <- cut(x, unique(quantile(x, 0:5 / 5)), include.lowest = TRUE, labels = FALSE); dd <- dev; dd$gnum <- g; dd$gfac <- factor(g)
   pg <- lrp(cfit(c(others, "gfac"), dd), cfit(c(others, "gnum"), dd))
